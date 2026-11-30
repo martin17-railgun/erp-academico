@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><meta name="theme-color" content="#102e2a">
+  <title>{% block title %}Bloom Soft Ecuador{% endblock %} · ERP</title>
+  <link rel="icon" href="{% static 'floricola/img/rose.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'floricola/css/app.css' %}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'inicio' %}">
+      <img src="{% static 'floricola/img/rose.svg' %}" alt="Bloom Soft" width="42" height="42">
+      <span><strong>BLOOM SOFT</strong><small>ECUADOR · ERP</small></span>
+    </a>
+    <div class="nav-label">ESPACIO DE TRABAJO</div>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="{% url 'inicio' %}" class="{% if pagina == 'inicio' %}active{% endif %}"><span>◫</span> Inicio</a>
+      {% if perms.floricola.view_tratamiento or perms.floricola.view_cosecha or perms.floricola.view_clasificacioncosecha or perms.floricola.view_insumo %}
+      <div class="nav-label inner">OPERACIONES</div>
+      {% endif %}
+      {% if perms.floricola.view_tratamiento %}
+      <a href="{% url 'tratamientos' %}" class="{% if pagina == 'tratamientos' %}active{% endif %}"><span>✿</span> Tratamientos</a>
+      {% endif %}
+      {% if perms.floricola.view_cosecha %}
+      <a href="{% url 'cosechas' %}" class="{% if pagina == 'cosechas' %}active{% endif %}"><span>❀</span> Cosechas</a>
+      {% endif %}
+      {% if perms.floricola.view_clasificacioncosecha %}
+      <a href="{% url 'clasificaciones' %}" class="{% if pagina == 'clasificaciones' %}active{% endif %}"><span>✾</span> Postcosecha</a>
+      {% endif %}
+      {% if perms.floricola.view_insumo %}
+      <a href="{% url 'inventario' %}" class="{% if pagina == 'inventario' %}active{% endif %}"><span>▤</span> Inventarios</a>
+      {% endif %}
+      {% if perms.floricola.consultar_mis or perms.floricola.consultar_dss or perms.floricola.consultar_evidencias_mongo %}
+      <div class="nav-label inner">INTELIGENCIA EMPRESARIAL</div>
+      {% endif %}
+      {% if perms.floricola.consultar_mis %}
+      <a href="{% url 'mis' %}" class="{% if pagina == 'mis' %}active{% endif %}"><span>▥</span> Panel gerencial · MIS</a>
+      {% endif %}
+      {% if perms.floricola.consultar_dss %}
+      <a href="{% url 'dss' %}" class="{% if pagina == 'dss' %}active{% endif %}"><span>◈</span> Decisiones · DSS</a>
+      {% endif %}
+      {% if perms.floricola.consultar_evidencias_mongo %}
+      <a href="{% url 'mongo' %}" class="{% if pagina == 'mongo' %}active{% endif %}"><span>⌘</span> MongoDB · Evidencias</a>
+      {% endif %}
+      {% if request.user.is_superuser %}
+      <div class="nav-label inner">ADMINISTRACIÓN</div>
+      <a href="{% url 'admin:index' %}"><span>⚙</span> Usuarios y permisos</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span>Proyecto académico · 2026</span></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuButton" type="button" aria-label="Abrir menú">☰</button>
+      <div class="breadcrumb">Bloom Soft <span>/</span> {% block breadcrumb %}Inicio{% endblock %}</div>
+      <div class="top-right"><span class="tag-top">PROTOTIPO</span><span class="user-avatar">{{ request.user.username|slice:':1'|upper }}</span><span class="username">{{ request.user.username }} <small style="display:block;font-size:.65rem;font-weight:600;opacity:.65">{% if request.user.is_superuser %}ADMINISTRADOR{% else %}{% for grupo in request.user.groups.all %}{{ grupo.name|upper }}{% empty %}SIN ROL ASIGNADO{% endfor %}{% endif %}</small></span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="logout" title="Cerrar sesión">Salir</button></form></div>
+    </header>
+    <main class="content">
+      {% if messages %}
+      <div aria-live="polite" class="messages">{% for message in messages %}<div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">{{ message }}</div>{% endfor %}</div>
+      {% endif %}
+      {% block content %}{% endblock %}
+      <footer class="footer"><span>© 2026 BLOOM SOFT ECUADOR</span><span>Sistema integrado de gestión florícola · PUCE</span></footer>
+    </main>
+  </div>
+</div>
+<script src="{% static 'floricola/js/app.js' %}"></script>
+</body>
+</html>

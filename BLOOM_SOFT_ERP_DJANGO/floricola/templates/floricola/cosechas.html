@@ -1,0 +1,10 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Cosechas{% endblock %}{% block breadcrumb %}Producción / Cosechas{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">MÓDULO 01 / PRODUCCIÓN</span><h1>Cosechas <em>registradas.</em></h1><p>Producción por bloque, variedad y trabajador. El sistema calcula la mano de obra.</p></div>{% if perms.floricola.add_cosecha %}<a href="{% url 'nueva_cosecha' %}" class="btn btn-primary">+ Registrar cosecha</a>{% endif %}</div>
+<section class="panel"><div class="panel-heading"><h3>Historial de cosechas</h3><span class="muted">Tarifa a destajo aplicada automáticamente</span></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Fecha</th><th>Bloque</th><th>Variedad</th><th>Trabajador</th><th>Tallos</th><th>Costo de mano de obra</th><th>Registrado por</th></tr></thead><tbody>
+{% for c in cosechas %}<tr><td><strong>CO-{{ c.pk }}</strong></td><td>{{ c.fecha|date:'d/m/Y' }}</td><td>{{ c.bloque.codigo }}</td><td>{{ c.variedad.nombre }}</td><td>{{ c.trabajador.nombre }}</td><td>{{ c.tallos }}</td><td>${{ c.costo_mano_obra|floatformat:2 }}</td><td>{{ c.registrado_por.username|default:"Sistema" }}</td></tr>
+{% empty %}<tr><td colspan="8" class="empty">Registra una cosecha para comenzar.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

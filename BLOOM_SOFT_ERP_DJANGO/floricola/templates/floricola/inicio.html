@@ -1,0 +1,40 @@
+{% extends 'floricola/base.html' %}
+{% load static %}
+{% block title %}Inicio{% endblock %}{% block breadcrumb %}Panel principal{% endblock %}
+{% block content %}
+<div class="page-kicker">{% if puede_mis %}RESUMEN OPERATIVO / {{ resumen.inicio|date:'F Y'|upper }}{% else %}ESPACIO DE TRABAJO / BLOOM SOFT ECUADOR{% endif %}</div>
+<section class="hero">
+  <div class="hero-text"><div class="eyebrow light">BUEN DÍA, {{ request.user.username|upper }}</div>
+    <h1>Gestiona cada rosa.<br><em>Conecta cada proceso.</em></h1>
+    <p>Producción, inventarios y decisiones en un mismo lugar. Descubre cómo está funcionando tu florícola.</p>
+    {% if perms.floricola.add_tratamiento %}<a class="btn btn-light" href="{% url 'nuevo_tratamiento' %}">+ Registrar tratamiento</a>
+    {% elif perms.floricola.add_clasificacioncosecha %}<a class="btn btn-light" href="{% url 'nueva_clasificacion' %}">+ Clasificar tallos</a>
+    {% elif perms.floricola.registrar_entrada %}<a class="btn btn-light" href="{% url 'nueva_entrada' %}">+ Registrar entrada</a>
+    {% elif perms.floricola.consultar_mis %}<a class="btn btn-light" href="{% url 'mis' %}">Ver reportes gerenciales</a>
+    {% elif perms.floricola.add_cosecha %}<a class="btn btn-light" href="{% url 'nueva_cosecha' %}">+ Registrar cosecha</a>
+    {% endif %}
+  </div><img src="{% static 'floricola/img/hero-roses.svg' %}" alt="Ilustración de rosas" class="hero-art">
+</section>
+{% if puede_mis %}
+<div class="section-title"><div><span class="eyebrow">INDICADORES DEL MES</span><h2>Tu operación en números</h2></div><a href="{% url 'mis' %}" class="link">Ver reportes →</a></div>
+<section class="metric-grid">
+  <article class="metric"><span class="metric-icon rose">✿</span><span class="metric-label">TRATAMIENTOS</span><strong>{{ resumen.operaciones }}</strong><span class="muted">Operaciones registradas</span></article>
+  <article class="metric"><span class="metric-icon green">❀</span><span class="metric-label">TALLOS COSECHADOS</span><strong>{{ resumen.tallos }}</strong><span class="muted">Producción del período</span></article>
+  <article class="metric"><span class="metric-icon gold">▤</span><span class="metric-label">CONSUMO DE INSUMOS</span><strong>{{ resumen.consumo|floatformat:2 }}</strong><span class="muted">Unidades registradas*</span></article>
+  <article class="metric"><span class="metric-icon blue">$</span><span class="metric-label">COSTO DE INSUMOS</span><strong>${{ resumen.costo_insumos|floatformat:2 }}</strong><span class="muted">Costo de tratamientos</span></article>
+</section>
+<p class="muted footnote">*El consumo suma cantidades; compare productos con la misma unidad para interpretarlo.</p>
+{% endif %}
+{% if puede_tratamientos or puede_stock %}<div class="split">
+  {% if puede_tratamientos %}<section class="panel"><div class="panel-heading"><div><span class="eyebrow">TRAZABILIDAD</span><h3>Tratamientos recientes</h3></div><a class="link" href="{% url 'tratamientos' %}">Ver todos →</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Registro</th><th>Bloque</th><th>Insumo</th><th>Consumo</th></tr></thead><tbody>
+  {% for t in ultimos %}<tr><td><strong>#{{ t.pk }}</strong><small>{{ t.fecha|date:'d/m/Y' }}</small></td><td>{{ t.bloque.codigo }}</td><td>{{ t.insumo.nombre }}</td><td>{{ t.cantidad }} {{ t.insumo.unidad }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="empty">Aún no hay tratamientos registrados.</td></tr>{% endfor %}
+  </tbody></table></div></section>
+  {% endif %}{% if puede_stock %}<section class="panel"><div class="panel-heading"><div><span class="eyebrow">CONTROL DE STOCK</span><h3>Estado de inventario</h3></div><a class="link" href="{% url 'inventario' %}">Gestionar →</a></div>
+  <div class="stock-list">{% for i in alertas %}<div class="stock-row"><span class="stock-name"><i class="mini-icon">▣</i> {{ i.nombre }} <small>{{ i.codigo }}</small></span><span class="stock-qty {% if i.stock_bajo %}bad{% endif %}">{{ i.stock }} {{ i.unidad }}</span></div>{% empty %}<p class="empty">Sin insumos cargados.</p>{% endfor %}</div>
+  </section>
+{% endif %}</div>{% endif %}
+{% if perms.floricola.consultar_dss %}<section class="callout"><span class="callout-mark">✦</span><div><strong>¿Necesitas analizar una decisión?</strong><p>Compara dos insumos y observa cómo cambian los costos y la disponibilidad según la dosis.</p></div><a class="btn btn-dark" href="{% url 'dss' %}">Abrir simulador DSS →</a></section>{% endif %}
+{% if not puede_mis and not puede_tratamientos and not puede_stock %}<section class="panel" style="padding:24px"><h3>Bienvenido a Bloom Soft</h3><p>Tu acceso está limitado a las operaciones asignadas a tu rol. Utiliza el menú lateral para continuar.</p></section>{% endif %}
+{% endblock %}

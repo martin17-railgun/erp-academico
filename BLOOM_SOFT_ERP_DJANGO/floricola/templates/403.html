@@ -1,0 +1,11 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Acceso restringido{% endblock %}{% block breadcrumb %}Acceso restringido{% endblock %}
+{% block content %}
+<div class="page-kicker">SEGURIDAD / PERMISOS</div>
+<section class="panel" style="max-width:720px;margin:30px auto;padding:40px">
+  <span class="eyebrow">ERROR 403 · ACCESO DENEGADO</span>
+  <h1>No tienes permiso <em>para entrar aquí.</em></h1>
+  <p>Tu cuenta no dispone de autorización para esta operación. Contacta al administrador si necesitas acceder a este módulo.</p>
+  <a href="{% url 'inicio' %}" class="btn btn-primary">Volver al inicio</a>
+</section>
+{% endblock %}

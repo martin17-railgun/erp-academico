@@ -1,800 +1,412 @@
-
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:173D32,45:702D48,100:B45B72&height=220&section=header&text=BLOOM%20SOFT&fontSize=65&fontColor=FFFFFF&fontAlignY=38&fontFamily=Georgia&desc=E%20C%20U%20A%20D%20O%20R&descSize=22&descAlignY=66&animation=fadeIn" alt="Bloom Soft Ecuador"/>
+<img src="BLOOM_SOFT_ERP_DJANGO/assets/BLOOM_BANNER.svg" alt="BLOOM SOFT ECUADOR · Sistema Integrado de Gestión Florícola" width="100%" />
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Playfair+Display&size=24&duration=3200&pause=1300&color=A34D68&center=true&vCenter=true&width=760&height=65&lines=Cultivamos+innovaci%C3%B3n.;Conectamos+personas+y+procesos.;Transformamos+datos+en+decisiones." alt="Bloom Soft Ecuador - Nuestra filosofía"/>
+### 🌹 De la cosecha a la decisión: una florícola, un sistema conectado.
 
-<br/>
+**Proyecto final · Fundamentos de Sistemas de Información · PUCE · 2026**
 
-**SISTEMA INTEGRADO DE GESTIÓN FLORÍCOLA**
+![Python](https://img.shields.io/badge/Python-3.10%2B-377758?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2_LTS-164834?style=flat-square&logo=django&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-Integraci%C3%B3n-3E8060?style=flat-square&logo=mongodb&logoColor=white)
+![Estado](https://img.shields.io/badge/Estado-Prototipo_acad%C3%A9mico-B8758D?style=flat-square)
+![GitHub](https://img.shields.io/badge/Entrega-GitHub_Codespaces-52617B?style=flat-square&logo=github)
 
-<sub>Una nueva forma de entender, organizar y transformar la producción de rosas.</sub>
+[![Abrir en GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/martin17-railgun/erp-academico)
 
-<br/><br/>
-
-<img src="https://img.shields.io/badge/ERP-Gesti%C3%B3n%20Integral-833B57?style=flat-square&labelColor=F5E8EB" alt="ERP"/>
-&nbsp;
-<img src="https://img.shields.io/badge/SECTOR-Flor%C3%ADcola-376B51?style=flat-square&labelColor=E7F2EB" alt="Sector florícola"/>
-&nbsp;
-<img src="https://img.shields.io/badge/ESTADO-En%20Desarrollo-B67E35?style=flat-square&labelColor=FFF2DF" alt="En desarrollo"/>
-&nbsp;
-<img src="https://img.shields.io/badge/ORIGEN-Ecuador-546E9B?style=flat-square&labelColor=E8EFF8" alt="Ecuador"/>
-
-<br/><br/>
-
-<a href="#el-proyecto">El proyecto</a>
-&nbsp;&nbsp; · &nbsp;&nbsp;
-<a href="#módulos-del-erp">Módulos</a>
-&nbsp;&nbsp; · &nbsp;&nbsp;
-<a href="#arquitectura-y-flujo">Arquitectura</a>
-&nbsp;&nbsp; · &nbsp;&nbsp;
-<a href="#nuestro-equipo">Equipo</a>
-
-<br/><br/>
-
-<img width="100%" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&h=580&q=85" alt="Composición floral natural"/>
-
-<sub>LA NATURALEZA INSPIRA. LA TECNOLOGÍA TRANSFORMA.</sub>
+**[🚀 Ejecutar en Codespaces](#-guía-rápida-para-el-docente)** · **[👤 Acceso y roles](#-ingreso-y-usuarios-de-prueba)** · **[🧪 Probar el ERP](#-recorrido-de-evaluación-paso-a-paso)** · **[🍃 MongoDB](#-conexión-y-evidencias-de-mongodb-atlas)** · **[📁 Evidencias](#-documentación-y-evidencias)**
 
 </div>
-
-<br/>
 
 ---
 
-<br/>
+## ✦ Bienvenida al proyecto
+
+**BLOOM SOFT ECUADOR** es un ERP académico desarrollado en **Django** para una empresa florícola ficticia dedicada a producir, clasificar y comercializar rosas. Integra **Producción**, **Postcosecha**, **Inventarios** y **Gerencia** mediante registros compartidos, reglas de negocio, trazabilidad y herramientas de análisis.
+
+> **Para el docente:** esta página funciona como **manual de instalación, acceso, uso y evaluación**. No necesita instalar Visual Studio Code en su computadora: puede abrir un entorno GitHub Codespaces desde el navegador. El proyecto **no es un sitio publicado permanentemente**; debe iniciarse un servidor Django en un Codespace o ambiente equivalente.
 
 <div align="center">
 
-<sub>01 / NUESTRA ESENCIA</sub>
+<img src="assets/vista_principal_codespaces.webp" alt="Captura real del panel principal de Bloom Soft en GitHub Codespaces" width="93%" />
 
-# El proyecto
-
-### Tecnología que florece con cada proceso.
+<sub>Vista de referencia del prototipo ejecutándose en GitHub Codespaces. Los datos visibles son de demostración.</sub>
 
 </div>
 
-**Bloom Soft Ecuador** es una propuesta de sistema ERP (*Enterprise Resource Planning*) diseñada para integrar la gestión operativa y administrativa de una empresa florícola.
+### ¿Qué puede evaluar?
 
-El proyecto nace de una necesidad: **transformar los procesos manuales en una experiencia digital integrada, organizada y confiable**.
-
-A través de una plataforma centralizada, buscamos relacionar la producción de rosas, el uso de suministros, las actividades del personal y los costos de producción, convirtiendo las operaciones diarias en información útil para la empresa.
-
-<br/>
-
-> [!IMPORTANT]
-> **Nuestra propuesta**
->
-> Unificar las áreas de producción, inventarios y administración mediante una base de datos compartida, reduciendo la duplicación de información y facilitando el control de los recursos florícolas.
-
-<br/>
-
-<div align="center">
-
-| UNA PLATAFORMA | TRES ÁREAS | UN MISMO PROPÓSITO |
-|:---:|:---:|:---:|
-| Información centralizada | Producción, inventarios y costos | Mejor gestión empresarial |
-
-</div>
-
-<br/>
-
----
-
-<br/>
-
-<div align="center">
-
-<sub>02 / NUESTRA DIRECCIÓN</sub>
-
-# Visión del producto
-
-### Cada rosa tiene una historia. Cada dato, un propósito.
-
-</div>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Nuestra misión tecnológica
-
-Proponer una solución digital que integre los procesos de una empresa florícola, facilitando el registro de operaciones, el control de recursos y la generación de información para la gestión empresarial.
-
-</td>
-<td width="50%" valign="top">
-
-### Nuestra visión tecnológica
-
-Construir un prototipo de ERP que demuestre cómo la digitalización y la integración de información pueden impulsar una industria florícola más organizada, eficiente y orientada a los datos.
-
-</td>
-</tr>
-</table>
-
-### Objetivo general
-
-Desarrollar un prototipo funcional de un sistema ERP para integrar los procesos de producción, inventarios y administración de una empresa florícola, mejorando la eficiencia operativa, la trazabilidad y la toma de decisiones.
-
-### Objetivos específicos
-
-- Digitalizar la información de cosechas y postcosecha.
-- Organizar la producción por trabajador, bloque y variedad.
-- Centralizar los registros de inventario y consumo de insumos.
-- Facilitar el cálculo de costos de producción.
-- Generar reportes operativos y gerenciales.
-- Mejorar la trazabilidad de las actividades florícolas.
-
-<br/>
-
----
-
-<br/>
-
-<div align="center">
-
-<sub>03 / EL DESAFÍO</sub>
-
-# ¿Por qué nace Bloom Soft?
-
-### Grandes resultados comienzan resolviendo problemas reales.
-
-</div>
-
-En las empresas florícolas, los registros manuales pueden provocar retrasos, errores, pérdida de información y dificultades para analizar los costos reales de producción.
-
-Nuestro proyecto busca atender cinco necesidades fundamentales.
-
-<br/>
-
-|  | Desafío actual | Nuestra respuesta |
-|:---:|---|---|
-| 01 | **Pérdida de información** por deterioro de registros físicos en ambientes húmedos. | Digitalización de registros. |
-| 02 | **Retrasos en postcosecha** durante la clasificación y el procesamiento de rosas. | Registro organizado de clasificación. |
-| 03 | **Falta de control de inventarios** y del consumo de insumos agrícolas. | Seguimiento de entradas, salidas y existencias. |
-| 04 | **Dificultad para conocer costos** y rentabilidad por variedad de rosa. | Integración de costos y producción. |
-| 05 | **Trazabilidad limitada** de tratamientos y operaciones productivas. | Historial digital de actividades. |
-
-<br/>
-
-<div align="center">
-
-<img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=1400&h=440&q=85" width="100%" alt="Flores cultivadas"/>
-
-<sub>DE LOS REGISTROS MANUALES A LA INFORMACIÓN INTELIGENTE</sub>
-
-</div>
-
-<br/>
-
----
-
-<br/>
-
-<div align="center">
-
-<sub>04 / NUESTRO ECOSISTEMA</sub>
-
-# Módulos del ERP
-
-### Tres áreas conectadas. Una solución integral.
-
-</div>
-
-<br/>
-
-<table>
-<tr>
-<td width="33%" valign="top" align="center">
-
-<h3>01</h3>
-<h3>🌱 Producción</h3>
-
-<strong>Y POSTCOSECHA</strong>
-
-<br/><br/>
-
-Registro de cosechas
-
-<br/>
-
-Control por bloques
-
-<br/>
-
-Variedades de rosas
-
-<br/>
-
-Clasificación de tallos
-
-<br/>
-
-Disponibilidad
-
-<br/>
-
-Reportes diarios
-
-</td>
-<td width="33%" valign="top" align="center">
-
-<h3>02</h3>
-<h3>📦 Inventarios</h3>
-
-<strong>Y SUMINISTROS</strong>
-
-<br/><br/>
-
-Registro de insumos
-
-<br/>
-
-Entradas y salidas
-
-<br/>
-
-Consumo por bloque
-
-<br/>
-
-Existencias
-
-<br/>
-
-Alertas de stock
-
-<br/>
-
-Historial de movimientos
-
-</td>
-<td width="33%" valign="top" align="center">
-
-<h3>03</h3>
-<h3>📊 Administración</h3>
-
-<strong>Y COSTOS</strong>
-
-<br/><br/>
-
-Actividades del personal
-
-<br/>
-
-Trabajo a destajo
-
-<br/>
-
-Costos de mano de obra
-
-<br/>
-
-Costos de insumos
-
-<br/>
-
-Rentabilidad por variedad
-
-<br/>
-
-Reportes gerenciales
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-### 🌱 Producción y postcosecha
-
-El primer módulo permitirá registrar las operaciones realizadas durante la cosecha y el procesamiento de rosas.
-
-**Información principal**
-
-| Entrada | Procesamiento | Resultado |
+| Área | Qué hacer | Qué se comprueba |
 |---|---|---|
-| Trabajador, bloque, variedad y tallos | Registro y organización de producción | Producción diaria y disponibilidad |
-
-### 📦 Inventarios y suministros
-
-El segundo módulo gestionará fertilizantes, fungicidas y otros recursos empleados durante la producción.
-
-**Información principal**
-
-| Entrada | Procesamiento | Resultado |
-|---|---|---|
-| Insumos y movimientos | Control de entradas, salidas y consumo | Existencias e historial |
-
-### 💰 Administración y costos
-
-El tercer módulo relacionará las actividades operativas con los gastos y resultados económicos.
-
-**Información principal**
-
-| Entrada | Procesamiento | Resultado |
-|---|---|---|
-| Actividades, producción y costos | Integración de datos administrativos | Costos y análisis de rentabilidad |
-
-<br/>
+| **TPS / Producción** | Registrar tratamiento fitosanitario | Validación de stock y operación trazable |
+| **Inventarios** | Revisar existencias y movimientos | Descuento automático ligado al tratamiento |
+| **Postcosecha** | Clasificar tallos de una cosecha | No se permite clasificar más tallos que los cosechados |
+| **MIS** | Consultar indicadores por fechas | Consumo y costo calculados a partir de transacciones |
+| **DSS** | Comparar dos fungicidas y modificar dosis | Recomendación según costo y disponibilidad |
+| **MongoDB** | Consultar documentos sincronizados | Lectura desde Atlas mediante PyMongo |
+| **Seguridad** | Entrar con distintos roles | Accesos controlados en las vistas del servidor |
 
 ---
 
-<br/>
+## 🚀 Guía rápida para el docente
 
-<div align="center">
+### 1. Acceder al código
 
-<sub>05 / DISEÑO DEL SISTEMA</sub>
+**Repositorio oficial:** [github.com/martin17-railgun/erp-academico](https://github.com/martin17-railgun/erp-academico)
 
-# Arquitectura y flujo
+El repositorio está configurado como **público**, por lo que el código se puede leer sin una invitación. Para ejecutar el proyecto con GitHub Codespaces es necesario iniciar sesión con una cuenta GitHub que tenga acceso a Codespaces.
 
-### Todo está conectado.
+1. Abra el enlace del repositorio.
+2. Asegúrese de visualizar la **rama `main`** con la carpeta `BLOOM_SOFT_ERP_DJANGO` (una vez integrado el trabajo mediante Pull Request).
+3. Pulse el botón verde **Code / Código → Codespaces → Create codespace on main**. GitHub también permite abrir un Codespace desde [codespaces.new/martin17-railgun/erp-academico](https://codespaces.new/martin17-railgun/erp-academico).
+4. Espere a que el entorno muestre el **Explorador** y la **Terminal**.
 
-</div>
+> **Nota de acceso:** cada Codespace es un entorno independiente. Un Codespace del docente no comparte automáticamente los usuarios locales, la base SQLite ni los secretos personales del Codespace de los autores.
 
-Nuestro ERP propone una arquitectura conceptual basada en tres módulos integrados a través de una base de datos centralizada.
+### 2. Preparar Django en la Terminal (Linux / Codespaces)
 
-### 01 — Arquitectura general
+Copie y ejecute **el bloque completo**, ubicado desde la carpeta raíz del repositorio:
 
-```mermaid
-flowchart TB
-    A["BLOOM SOFT ECUADOR<br/>PLATAFORMA ERP"]
+```bash
+cd /workspaces/erp-academico/BLOOM_SOFT_ERP_DJANGO
 
-    subgraph MOD["MÓDULOS EMPRESARIALES"]
-        direction LR
-        B["PRODUCCIÓN<br/>Y POSTCOSECHA"]
-        C["INVENTARIOS<br/>Y SUMINISTROS"]
-        D["ADMINISTRACIÓN<br/>Y COSTOS"]
-    end
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 
-    E[("BASE DE DATOS<br/>COMPARTIDA")]
+# Crear configuración local SIN versionarla.
+cp -n .env.example .env
 
-    subgraph INF["INFORMACIÓN EMPRESARIAL"]
-        direction LR
-        F["REPORTES"]
-        G["TRAZABILIDAD"]
-        H["ANÁLISIS"]
-    end
+# Base de datos, permisos y catálogos ficticios.
+python manage.py migrate
+python manage.py configurar_roles
+python manage.py cargar_demo
 
-    A --> B
-    A --> C
-    A --> D
-
-    B <--> E
-    C <--> E
-    D <--> E
-
-    E --> F
-    E --> G
-    E --> H
-
-    classDef main fill:#833B57,color:#FFFFFF,stroke:#833B57,stroke-width:2px;
-    classDef green fill:#DDEFE3,color:#24513D,stroke:#8AB69B;
-    classDef rose fill:#F5E2E9,color:#74344B,stroke:#D2A0B3;
-    classDef sand fill:#F8EEDC,color:#73562D,stroke:#D7BA8D;
-    classDef database fill:#344E5D,color:#FFFFFF,stroke:#344E5D,stroke-width:2px;
-    classDef output fill:#E9EDF4,color:#344E5D,stroke:#B5C0D0;
-
-    class A main;
-    class B green;
-    class C sand;
-    class D rose;
-    class E database;
-    class F,G,H output;
+# Verificación de Django.
+python manage.py check
 ```
 
-<sub>FIGURA 01 · ARQUITECTURA CONCEPTUAL PROPUESTA</sub>
+**Resultado esperado de la última línea:** `System check identified no issues (0 silenced).`
 
-<br/>
+> **Importante:** use esta configuración **solo para evaluación/desarrollo**, con el puerto de Codespaces en modo **Private**. No es un despliegue de producción. Configure un `DJANGO_SECRET_KEY` propio en `.env` y no lo publique en GitHub.
 
-### 02 — Flujo de registro de cosecha
+### 3. Crear una cuenta de acceso
 
-```mermaid
-flowchart TD
-    A(["INICIO"])
-    B["Seleccionar trabajador"]
-    C["Registrar bloque y variedad"]
-    D["Ingresar tallos cosechados"]
-    E{"¿Datos válidos?"}
-    F["Mostrar observaciones"]
-    G["Guardar registro"]
-    H["Actualizar información de producción"]
-    I["Relacionar actividad con trabajador"]
-    J["Información disponible para costos y reportes"]
-    K(["FIN"])
+Como la copia del docente comienza sin las cuentas locales del equipo, cree **su propio administrador de evaluación**:
 
-    A --> B --> C --> D --> E
-    E -->|No| F
-    F --> D
-    E -->|Sí| G
-    G --> H
-    H --> I
-    I --> J
-    J --> K
-
-    classDef start fill:#24513D,color:#FFFFFF,stroke:#24513D;
-    classDef step fill:#F5E2E9,color:#74344B,stroke:#D2A0B3;
-    classDef decision fill:#F8EEDC,color:#73562D,stroke:#C6A16A;
-    classDef result fill:#DDEFE3,color:#24513D,stroke:#8AB69B;
-
-    class A,K start;
-    class B,C,D,G,H,I step;
-    class E decision;
-    class F,J result;
+```bash
+python manage.py createsuperuser
 ```
 
-<sub>FIGURA 02 · FLUJO FUNCIONAL PROPUESTO PARA EL REGISTRO DE COSECHA</sub>
+Django solicitará el nombre de usuario, correo (opcional) y contraseña de forma interactiva. **El proyecto no trae contraseñas predeterminadas.**
 
-<br/>
+Para probar cada rol, puede crear cuentas adicionales con estos comandos (uno por uno):
 
-### 03 — Flujo de control de suministros
-
-```mermaid
-flowchart LR
-    A["Registrar uso de insumo"]
-    B["Identificar bloque"]
-    C["Validar disponibilidad"]
-    D{"¿Stock suficiente?"}
-    E["Registrar consumo"]
-    F["Actualizar inventario"]
-    G["Mostrar disponibilidad insuficiente"]
-    H["Consultar historial"]
-
-    A --> B --> C --> D
-    D -->|Sí| E --> F --> H
-    D -->|No| G
-
-    classDef main fill:#DDEFE3,color:#24513D,stroke:#8AB69B;
-    classDef condition fill:#F8EEDC,color:#73562D,stroke:#C6A16A;
-    classDef alert fill:#F5E2E9,color:#74344B,stroke:#D2A0B3;
-
-    class A,B,C,E,F,H main;
-    class D condition;
-    class G alert;
+```bash
+python manage.py crear_usuario_erp --usuario produccion01 --rol Produccion
+python manage.py crear_usuario_erp --usuario postcosecha01 --rol Postcosecha
+python manage.py crear_usuario_erp --usuario bodega01 --rol Inventarios
+python manage.py crear_usuario_erp --usuario gerencia01 --rol Gerencia
 ```
 
-<sub>FIGURA 03 · FLUJO CONCEPTUAL PARA CONSUMO DE INSUMOS</sub>
+Cada comando solicita una **contraseña nueva**. Las cuentas son locales de la instalación del evaluador; no requieren utilizar las credenciales privadas del equipo.
 
-<br/>
+### 4. Iniciar el servidor y abrir la interfaz
 
-### 04 — Integración de sistemas de información
-
-```mermaid
-flowchart LR
-    A["TPS<br/>Operaciones diarias"]
-    B[("INFORMACIÓN<br/>CENTRALIZADA")]
-    C["MIS<br/>Reportes"]
-    D["DSS<br/>Análisis"]
-    E["GERENCIA<br/>Decisiones"]
-
-    A --> B
-    B --> C
-    B --> D
-    C --> E
-    D --> E
-
-    classDef trans fill:#F5E2E9,color:#74344B,stroke:#D2A0B3;
-    classDef data fill:#344E5D,color:#FFFFFF,stroke:#344E5D;
-    classDef info fill:#E9EDF4,color:#344E5D,stroke:#B5C0D0;
-    classDef goal fill:#DDEFE3,color:#24513D,stroke:#8AB69B;
-
-    class A trans;
-    class B data;
-    class C,D info;
-    class E goal;
+```bash
+python manage.py runserver 0.0.0.0:8000
 ```
 
-<sub>FIGURA 04 · RELACIÓN CONCEPTUAL ENTRE TPS, MIS Y DSS</sub>
+1. Abra la pestaña inferior **Ports / Puertos** de Codespaces.
+2. Identifique el puerto **8000**, con visibilidad **Private**.
+3. Seleccione **Open in Browser / Abrir en el navegador**.
+4. Ingrese a la ruta **`/ingresar/`** con su usuario creado en el paso anterior.
 
-<br/>
+La dirección del puerto tiene habitualmente la estructura `https://NOMBRE-DEL-CODESPACE-8000.app.github.dev/`; **no es una URL permanente** y cambia según el entorno. No utilice `0.0.0.0:8000` como URL del navegador.
 
-> [!NOTE]
-> Los diagramas representan el comportamiento y la estructura conceptual prevista para el prototipo. Su implementación técnica se definirá durante el desarrollo.
+<details>
+<summary><strong>🛠️ Ayuda: error DisallowedHost o CSRF 403 en Codespaces</strong></summary>
 
-<br/>
+En `.env` ajuste los hosts permitidos a:
+
+```dotenv
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost,.app.github.dev
+```
+
+Si el formulario muestra **«Falló la comprobación de origen»**, hay que autorizar el **origen HTTPS exacto** del Codespace, sin desactivar CSRF. En `BLOOM_SOFT_ERP_DJANGO/bloom_soft/settings.py` puede añadirse después de definir `ALLOWED_HOSTS`:
+
+```python
+# Autorizar de forma específica la URL reenviada por GitHub Codespaces.
+codespace = os.getenv('CODESPACE_NAME')
+if codespace:
+    codespace_host = f'{codespace}-8000.app.github.dev'
+    if codespace_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(codespace_host)
+    CSRF_TRUSTED_ORIGINS = [f'https://{codespace_host}']
+```
+
+Guarde el archivo, reinicie `runserver`, actualice el formulario y repita la operación. No elimine `CsrfViewMiddleware`, no utilice comodines amplios y no desactive TLS.
+
+</details>
 
 ---
 
-<br/>
+## 👤 Ingreso y usuarios de prueba
 
-<div align="center">
+Los usuarios del ERP representan **funciones empresariales**; no se deben confundir con los colaboradores que administran el repositorio GitHub.
 
-<sub>06 / INTELIGENCIA EMPRESARIAL</sub>
-
-# Más que un ERP
-
-### Información que impulsa decisiones.
-
-</div>
-
-El sistema busca integrar diferentes tipos de sistemas de información empresariales en una misma solución.
-
-| Sistema | Propósito | Aplicación |
+| Rol | Usuario de ejemplo | Acceso permitido |
 |---|---|---|
-| **TPS** | Procesamiento de transacciones | Registro de cosechas, clasificación y movimientos. |
-| **MIS** | Información administrativa | Reportes de producción, costos e inventarios. |
-| **DSS** | Apoyo a decisiones | Análisis de rentabilidad, consumo y productividad. |
-| **ERP** | Planificación de recursos empresariales | Integración de procesos y datos compartidos. |
+| **Administrador** | El que cree con `createsuperuser` | Todos los módulos; usuarios y grupos en `/admin/` |
+| **Producción** | `produccion01` | Cosechas y tratamientos, con registro del responsable |
+| **Postcosecha** | `postcosecha01` | Consulta de cosechas y clasificación de tallos |
+| **Inventarios** | `bodega01` | Existencias, movimientos y entradas de insumos |
+| **Gerencia** | `gerencia01` | Consultas de inventario, MIS, DSS y evidencias MongoDB |
 
-<br/>
+Para cambiar de rol, use **Salir** en la esquina superior derecha e ingrese con la otra cuenta. Un intento de acceder a una vista no autorizada produce una respuesta **403**; no basta con ocultar el botón del menú.
 
-<div align="center">
-
-**REGISTRAR → INTEGRAR → ANALIZAR → DECIDIR**
-
-</div>
-
-<br/>
+> Las contraseñas se entregan **solo mediante un canal privado o son creadas por el propio evaluador**. Nunca se escriben en este README ni en archivos versionados.
 
 ---
 
-<br/>
+## 🧪 Recorrido de evaluación paso a paso
 
-<div align="center">
+> **Datos de referencia de la carga inicial:** bloque `B01`, trabajador `T001`, insumo `FUN-A` (20 L a $10/L) e insumo `FUN-B` (15 L a $8/L). Si la base de datos ya contiene movimientos, las existencias finales serán distintas; compare **antes y después** de la misma operación.
 
-<sub>07 / EXPERIENCIA DEL USUARIO</sub>
+### Prueba 1 · Transacción TPS válida y efecto entre módulos
 
-# Diseño del prototipo
+1. Con **Administrador** o **Producción**, abra **Tratamientos**. Antes de registrar, consulte el stock de `FUN-A` desde una cuenta autorizada para **Inventarios** o **Gerencia**; inicialmente es **20 L** en una base de demostración nueva.
+2. Pulse **Registrar tratamiento** y complete:
 
-### Simple por fuera. Integrado por dentro.
-
-</div>
-
-La aplicación se propone con una interfaz sencilla, intuitiva y organizada, con accesos diferenciados según las funciones de cada usuario.
-
-### Pantallas previstas
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**01 — Panel principal**
-
-Acceso organizado a los módulos del ERP y consulta de información relevante.
-
-</td>
-<td width="50%" valign="top">
-
-**02 — Gestión de producción**
-
-Registro y consulta de cosechas, bloques y variedades.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**03 — Control de inventarios**
-
-Administración de suministros, movimientos y existencias.
-
-</td>
-<td valign="top">
-
-**04 — Reportes gerenciales**
-
-Consulta de indicadores productivos, operativos y económicos.
-
-</td>
-</tr>
-</table>
-
-> [!TIP]
-> **Galería del prototipo**
->
-> Cuando se encuentren desarrolladas las interfaces, se incorporarán aquí capturas reales del sistema, incluyendo el panel principal, los formularios y los reportes.
-
-<br/>
-
----
-
-<br/>
-
-<div align="center">
-
-<sub>08 / EL IMPACTO</sub>
-
-# Beneficios esperados
-
-### Una organización más conectada.
-
-</div>
-
-| Beneficio | Valor para la empresa |
+| Campo | Valor de prueba |
 |---|---|
-| **Digitalización** | Disminuir la dependencia de documentos físicos. |
-| **Integración** | Compartir información entre diferentes áreas. |
-| **Productividad** | Facilitar el seguimiento de las operaciones. |
-| **Trazabilidad** | Conservar un historial organizado de actividades. |
-| **Control** | Conocer las existencias y el consumo de insumos. |
-| **Análisis** | Relacionar producción, recursos y costos. |
-| **Decisiones** | Proporcionar información para la gestión gerencial. |
+| Fecha | Fecha actual de la evaluación |
+| Bloque | `B01 · Invernadero Norte` |
+| Trabajador | `T001 · Ana Flores` |
+| Insumo | `FUN-A · Fungicida Alfa` |
+| Cantidad | `2.00` litros |
+| Observación | `Aplicación preventiva de prueba` |
 
-<br/>
+3. Presione **Guardar tratamiento**. Debe aparecer un mensaje de confirmación y un tratamiento identificado como `TR-<id>`.
+4. Ingrese con **Administrador**, **Inventarios** o **Gerencia** a **Inventarios**. Compruebe que el stock de `FUN-A` cambió **20 → 18 L**, con una salida que conserva el origen del tratamiento y el usuario responsable.
+5. El costo de esa aplicación es **2 × $10 = $20**.
+
+**Qué demuestra:** dos áreas conectadas, actualización transaccional de existencias, regla de negocio y trazabilidad TPS → Inventarios.
+
+### Prueba 2 · Caso de excepción obligatorio
+
+1. Regrese a **Tratamientos → Registrar tratamiento**.
+2. Seleccione el mismo insumo `FUN-A`, pero indique **100.00 L**, superiores al stock disponible.
+3. Pulse **Guardar tratamiento**.
+4. Compruebe el mensaje de **stock insuficiente**.
+5. Revise el inventario: **el stock no debe cambiar** y **no deben existir un tratamiento ni una salida nuevos** por ese intento.
+
+**Qué demuestra:** la operación inválida se rechaza sin afectar los datos.
+
+### Prueba 3 · Operación propia de Inventarios
+
+1. Ingrese con `bodega01` o una cuenta administrativa.
+2. Abra **Inventarios → Registrar entrada**.
+3. Seleccione `FUN-A`, ingrese **5.00 L** y la referencia `COMPRA-001`.
+4. Guarde. El sistema debe sumar cinco litros al stock y generar un movimiento de **ENTRADA** con su responsable.
+
+### Prueba 4 · Producción y Postcosecha
+
+1. Con `produccion01`, abra **Cosechas → Nueva cosecha** y registre, por ejemplo, **100 tallos** del bloque `B01`, variedad `Freedom`, trabajador `T001`.
+2. Cierre sesión e ingrese con `postcosecha01`.
+3. Abra **Postcosecha → Clasificar tallos**; seleccione la cosecha creada y clasifique **75 tallos** para exportación.
+4. Intente clasificar **26 tallos adicionales** de esa misma cosecha.
+5. El sistema debe rechazar el intento porque solo quedan **25 tallos sin clasificar**.
+
+**Qué demuestra:** información compartida entre cosecha y clasificación, con validación de cantidades.
+
+### Prueba 5 · Panel gerencial MIS
+
+1. Ingrese con `gerencia01` o Administrador.
+2. Abra **Panel gerencial · MIS**.
+3. Seleccione un período que incluya la fecha del tratamiento válido y consulte el reporte.
+4. Compruebe los dos indicadores exigidos:
+
+| Indicador | Fórmula | Pregunta gerencial |
+|---|---|---|
+| **Consumo de insumos** | Suma de cantidades de tratamientos del período | ¿Cuánto insumo se utilizó? |
+| **Costo de insumos** | Suma de costos totales de tratamientos del período | ¿Cuánto costaron los tratamientos? |
+
+Con solo el tratamiento válido de la primera prueba: **consumo = 2.00 L** y **costo = $20.00**. Si se registraron otros tratamientos en el período, aparecerán totales mayores.
+
+### Prueba 6 · Apoyo a decisiones DSS
+
+1. Para preparar el ejemplo con los catálogos iniciales, registre un tratamiento de **9.00 L de `FUN-B`**: el stock de `FUN-B` pasa de 15 a 6 L.
+2. Ingrese con **Gerencia** y abra **Decisiones · DSS**.
+3. Compare `FUN-A` y `FUN-B`, con **2.00 L por bloque**, **3 bloques** y **20 % de aumento de dosis**.
+4. En el escenario base se requieren **6 L**: `FUN-A` cuesta **$60** y `FUN-B` cuesta **$48**; la alternativa más económica viable es **FUN-B**.
+5. Al aumentar la dosis un **20 %**, se requieren **7.20 L**. `FUN-B` deja de ser viable porque solo tiene 6 L; `FUN-A` pasa a ser la opción recomendada si mantiene stock suficiente.
+
+**Qué demuestra:** comparación de alternativas, disponibilidad como restricción y cambio justificado de recomendación al modificar un supuesto. El cálculo depende de los stocks actuales.
+
+### Prueba 7 · Permisos por rol
+
+| Cuenta | Acción autorizada | Intento que debe rechazarse |
+|---|---|---|
+| Producción | Crear tratamiento | Abrir MIS → **403** |
+| Postcosecha | Clasificar cosecha | Abrir registro de tratamiento → **403** |
+| Inventarios | Registrar entrada | Crear tratamiento → **403** |
+| Gerencia | Consultar MIS/DSS | Registrar entrada → **403** |
+
+Al iniciar sesión, el menú muestra solo las funciones disponibles para cada cuenta. La autorización también se comprueba en el servidor.
 
 ---
 
-<br/>
+## 🍃 Conexión y evidencias de MongoDB Atlas
 
-<div align="center">
+El proyecto tiene integración con **MongoDB Atlas y PyMongo**. En la ejecución comprobada por el equipo, Atlas respondió correctamente a la prueba `ping`; para obtener evidencias de documentos también es necesario registrar y sincronizar tratamientos.
 
-<sub>09 / EVOLUCIÓN DEL PROYECTO</sub>
-
-# Hoja de ruta
-
-### De la idea a una solución funcional.
-
-</div>
-
-| Etapa | Actividad | Estado |
-|---|---|:---:|
-| 01 | Definición del tema y la empresa | ✅ |
-| 02 | Identificación de las problemáticas | ✅ |
-| 03 | Determinación de las áreas del ERP | ✅ |
-| 04 | Definición de funcionalidades propuestas | ✅ |
-| 05 | Identificación de TPS, MIS, DSS y ERP | ✅ |
-| 06 | Diseño de las interfaces | ⬜ |
-| 07 | Diseño de la base de datos | ⬜ |
-| 08 | Desarrollo de los módulos | ⬜ |
-| 09 | Integración y generación de reportes | ⬜ |
-| 10 | Pruebas y presentación final | ⬜ |
-
-### Flujo de desarrollo previsto
+### Arquitectura real de persistencia
 
 ```mermaid
 flowchart LR
-    A(["IDEA"]) --> B["ANÁLISIS"]
-    B --> C["DISEÑO"]
-    C --> D["DESARROLLO"]
-    D --> E["PRUEBAS"]
-    E --> F(["PROTOTIPO"])
-
-    classDef dark fill:#344E5D,color:#FFFFFF,stroke:#344E5D;
-    classDef rose fill:#F5E2E9,color:#74344B,stroke:#D2A0B3;
-    classDef green fill:#DDEFE3,color:#24513D,stroke:#8AB69B;
-
-    class A,F dark;
-    class B,C,D rose;
-    class E green;
+    A["🌹 Django · TPS"] --> B["SQLite · transacción principal"]
+    B --> C["Tratamiento + movimiento de inventario"]
+    C --> D["PyMongo · publicación posterior"]
+    D --> E[("MongoDB Atlas · flujo_tratamientos")]
+    E --> F["Página MongoDB · Evidencias"]
+    classDef rosa fill:#F6E7EC,color:#833F58,stroke:#D8ACBB
+    classDef verde fill:#DFF0E5,color:#1F583D,stroke:#88B299
+    classDef oscuro fill:#214E40,color:#fff,stroke:#214E40
+    class A rosa
+    class B,C oscuro
+    class D,E,F verde
 ```
 
-<br/>
+**Alcance:** SQLite almacena la operación principal; MongoDB conserva una **proyección documental de consulta**. La escritura en MongoDB ocurre después de confirmar la transacción SQLite y puede requerir sincronización. **No constituye una transacción distribuida ni persistencia exclusivamente MongoDB.**
+
+### Si el docente desea comprobar MongoDB en su propio Codespace
+
+1. Solicite al equipo, por un **canal privado**, una credencial de Atlas autorizada para evaluación, o configure su propio clúster. **Las credenciales no se publican en GitHub**.
+2. Asegure que Atlas permita la **IP pública de salida de su Codespace** (se puede consultar con `curl -4 -fsS https://api.ipify.org`).
+3. En su GitHub personal, visite **Settings → Codespaces → Codespaces secrets → New secret**, cree `MONGO_URI` y autorice este repositorio. Para evaluar con una cuenta compartida, el equipo debe conceder el acceso adecuado previamente. También puede configurar `MONGO_URI` de forma local y privada en `.env`, sin versionarlo.
+4. Detenga y vuelva a iniciar el Codespace para cargar el secreto.
+5. Compruebe la conexión **sin imprimir credenciales**:
+
+```bash
+python -c "import os; print('MONGO_URI disponible:', bool(os.getenv('MONGO_URI')))"
+python -c "import os; from pymongo import MongoClient; c=MongoClient(os.environ['MONGO_URI'],serverSelectionTimeoutMS=10000); c.admin.command('ping'); print('MongoDB Atlas: CONECTADO')"
+```
+
+6. Con un tratamiento válido ya registrado, sincronice desde la carpeta del proyecto:
+
+```bash
+python manage.py sincronizar_mongo
+```
+
+7. Inicie Django y abra **MongoDB · Evidencias** con **Administrador** o **Gerencia**; la pantalla consulta `bloom_soft_erp.flujo_tratamientos` y muestra tratamiento, bloque, insumo, cantidad y stock posterior.
+
+> **Nota:** en un Codespace creado por otra persona, `MONGO_URI` puede no estar presente aunque el autor tenga la conexión funcionando, porque los **secretos de usuario no se transfieren entre cuentas**. Esto no impide evaluar el flujo TPS, MIS y DSS usando SQLite local. Para validar MongoDB en la entrega, adjuntar capturas reales de Atlas y de la consulta en la aplicación.
 
 ---
 
-<br/>
+## 🧭 Mapa de navegación
 
-<div align="center">
+| Sección | Ruta local dentro del servidor | Rol principal |
+|---|---|---|
+| Inicio de sesión | `/ingresar/` | Todos |
+| Panel principal | `/` | Todos los autenticados |
+| Tratamientos | `/produccion/tratamientos/` | Producción / Gerencia (consulta) |
+| Registrar tratamiento | `/produccion/tratamientos/nuevo/` | Producción |
+| Cosechas | `/produccion/cosechas/` | Producción / Postcosecha / Gerencia |
+| Registrar cosecha | `/produccion/cosechas/nueva/` | Producción |
+| Postcosecha | `/produccion/clasificaciones/` | Postcosecha / Gerencia |
+| Clasificar cosecha | `/produccion/clasificaciones/nueva/` | Postcosecha |
+| Inventarios | `/inventarios/` | Inventarios / Gerencia |
+| Registrar entrada | `/inventarios/entrada/` | Inventarios |
+| Panel MIS | `/gerencia/mis/` | Gerencia |
+| Decisiones DSS | `/gerencia/dss/` | Gerencia |
+| Evidencias MongoDB | `/evidencias/mongodb/` | Gerencia |
+| Administración Django | `/admin/` | Superusuario |
 
-<sub>10 / LAS PERSONAS DETRÁS DE LA IDEA</sub>
-
-# Nuestro equipo
-
-### Tres personas. Una visión compartida.
-
-</div>
-
-<table>
-<tr>
-<td align="center" width="33%">
-
-<img src="https://api.dicebear.com/9.x/notionists/svg?seed=MatiasAguilera&backgroundColor=f5e2e9" width="110" alt="Avatar ilustrativo"/>
-
-<br/>
-
-<strong>Matías Aguilera</strong>
-
-<sub>INTEGRANTE DEL PROYECTO</sub>
-
-</td>
-<td align="center" width="33%">
-
-<img src="https://api.dicebear.com/9.x/notionists/svg?seed=DanielPillajo&backgroundColor=ddeee3" width="110" alt="Avatar ilustrativo"/>
-
-<br/>
-
-<strong>Daniel Pillajo</strong>
-
-<sub>INTEGRANTE DEL PROYECTO</sub>
-
-</td>
-<td align="center" width="33%">
-
-<img src="https://api.dicebear.com/9.x/notionists/svg?seed=MartinVillavicencio&backgroundColor=e9edf4" width="110" alt="Avatar ilustrativo"/>
-
-<br/>
-
-<strong>Martin Villavicencio</strong>
-
-<sub>INTEGRANTE DEL PROYECTO</sub>
-
-</td>
-</tr>
-</table>
-
-<div align="center">
-
-*Un equipo comprometido con el aprendizaje, el desarrollo de software y la aplicación de tecnología a situaciones empresariales.*
-
-</div>
-
-<br/>
+El Administrador superusuario tiene permisos sobre todos los módulos.
 
 ---
 
-<br/>
+## 📚 Documentación y evidencias
 
-<div align="center">
-
-<sub>11 / CONTEXTO ACADÉMICO</sub>
-
-# Información del proyecto
-
-</div>
-
-| | |
+| Documento o evidencia | Abrir desde GitHub |
 |---|---|
-| **Universidad** | Pontificia Universidad Católica del Ecuador |
-| **Carrera** | Ingeniería en Sistemas |
-| **Asignatura** | Fundamentos de Sistemas de Información |
-| **Proyecto** | Bloom Soft Ecuador |
-| **Enfoque** | Sistema integrado de gestión florícola |
-| **Modelo** | ERP |
-| **Industria** | Producción y comercialización de rosas |
-| **País** | Ecuador |
-| **Año** | 2026 |
+| **Análisis y justificación del ERP** | [docs/ANALISIS_ERP.md](BLOOM_SOFT_ERP_DJANGO/docs/ANALISIS_ERP.md) |
+| **BPMN AS-IS (editable)** | [docs/BPMN_AS_IS.bpmn](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_AS_IS.bpmn) |
+| **BPMN TO-BE (editable)** | [docs/BPMN_TO_BE.bpmn](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.bpmn) |
+| **Vista previa BPMN AS-IS** | [Ver SVG](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_AS_IS.svg) |
+| **Vista previa BPMN TO-BE** | [Ver SVG](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.svg) |
+| **Modelo de datos y relaciones** | [docs/MODELO_DATOS.md](BLOOM_SOFT_ERP_DJANGO/docs/MODELO_DATOS.md) |
+| **Guía de pruebas y sustentación** | [docs/PRUEBAS_Y_SUSTENTACION.md](BLOOM_SOFT_ERP_DJANGO/docs/PRUEBAS_Y_SUSTENTACION.md) |
+| **Roles y permisos** | [docs/GUIA_USUARIOS_Y_PERMISOS.md](BLOOM_SOFT_ERP_DJANGO/docs/GUIA_USUARIOS_Y_PERMISOS.md) |
+| **Registro de aportes del equipo** | [docs/REGISTRO_EQUIPO.md](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md) |
+| **Seguridad y entrega GitHub** | [docs/SEGURIDAD_Y_GITHUB.md](BLOOM_SOFT_ERP_DJANGO/docs/SEGURIDAD_Y_GITHUB.md) |
+| **Código fuente Django** | [BLOOM_SOFT_ERP_DJANGO/](BLOOM_SOFT_ERP_DJANGO/) |
 
-<br/>
+**Vista previa del proceso propuesto:**
+
+<div align="center">
+<img src="BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.svg" alt="BPMN TO-BE del proceso integrado de la florícola" width="95%" />
+</div>
+
+### Registro de integrantes
+
+| Integrante | Participación |
+|---|---|
+| **Martin Villavicencio** | Administración del repositorio e integración |
+| **Matías Aguilera** | Integrante del equipo de desarrollo |
+| **Daniel Pillajo** | Integrante del equipo de desarrollo |
+
+Los **roles definitivos, tareas realizadas y enlaces a commits o Pull Requests** deben completarse con evidencias verificables en [`REGISTRO_EQUIPO.md`](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md). Los roles operativos del ERP no sustituyen este registro académico.
 
 ---
 
-<br/>
+## ✅ Verificación técnica y reproducibilidad
+
+Para ejecutar la batería automatizada desde la carpeta `BLOOM_SOFT_ERP_DJANGO`:
+
+```bash
+python manage.py check
+python manage.py test floricola -v 2
+```
+
+Los tests incluyen operaciones válidas, rechazos por stock, cálculos MIS/DSS y controles de permisos. **El resultado real debe registrarse con una captura de terminal; este README no declara que se hayan ejecutado con éxito en el Codespace del docente.**
+
+### Solución rápida de inconvenientes
+
+| Mensaje | Qué revisar |
+|---|---|
+| `No module named bloom_soft` | Ejecutar comandos dentro de `BLOOM_SOFT_ERP_DJANGO` y comprobar la carpeta `bloom_soft/` |
+| `That port is already in use` | El puerto 8000 ya tiene otro servidor; reutilizarlo o detener el proceso anterior |
+| `DisallowedHost` | Añadir el host de Codespaces a `DJANGO_ALLOWED_HOSTS` |
+| `CSRF verification failed (403)` | Autorizar el origen HTTPS exacto de Codespaces en `CSRF_TRUSTED_ORIGINS` |
+| `PermissionDenied (403)` | Ingresar con un rol que tenga permiso sobre la acción |
+| `MONGO_URI disponible: False` | Crear el secreto para el repositorio y reiniciar el Codespace |
+| `SSL handshake failed` al acceder a Atlas | Comprobar la IP pública **actual** del Codespace y su autorización en Atlas |
+| `No configurado` en la página MongoDB | No se ha establecido `MONGO_URI` para ese entorno |
+| MongoDB `0 / N` | Es posible que haya tratamientos en SQLite aún sin sincronizar; ejecutar `sincronizar_mongo` |
+
+---
+
+## 🔐 Seguridad y condiciones de evaluación
+
+- **No se versionan** `.env`, `db.sqlite3`, `.venv/`, contraseñas, tokens ni cadenas de conexión a Atlas.
+- El proyecto utiliza autenticación de Django y protección CSRF en formularios.
+- La rama `main` del repositorio original está prevista como **rama protegida**. Los cambios de trabajo se desarrollan en `desarrollo-bloom-soft` y se incorporan mediante **Pull Request**.
+- El servidor de desarrollo de Codespaces debe mantenerse en **Private**. Para acceso externo directo se requiere un despliegue diseñado y protegido para ese fin; **el enlace al repositorio no es automáticamente el enlace a una aplicación en ejecución**.
+- No se necesita dar permisos de escritura sobre el repositorio únicamente para **leer el código**. Si la visibilidad cambiase a privada, el equipo gestionará el acceso del docente por GitHub.
+
+---
 
 <div align="center">
 
-<sub>12 / NUESTRA FILOSOFÍA</sub>
+### 🌹 BLOOM SOFT ECUADOR
 
-# Tecnología que florece.
+**Cultivamos innovación. Conectamos procesos. Transformamos datos en decisiones.**
 
-<br/>
-
-<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1300&h=480&q=85" width="100%" alt="Naturaleza y crecimiento"/>
-
-<br/><br/>
-
-### *Cada proceso cuenta.*
-### *Cada recurso importa.*
-### *Cada dato tiene valor.*
-
-<br/>
-
-Creemos que la innovación tecnológica no solamente consiste en crear software, sino en desarrollar soluciones que permitan a las organizaciones comprender mejor sus procesos.
-
-**Bloom Soft Ecuador** representa nuestra propuesta para conectar la tecnología con la producción florícola y demostrar la importancia de los sistemas de información en la gestión empresarial.
-
-<br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Playfair+Display&size=22&duration=3600&pause=1800&color=376B51&center=true&vCenter=true&width=750&height=55&lines=El+futuro+se+cultiva+desde+hoy.;Bloom+Soft+Ecuador." alt="El futuro se cultiva desde hoy"/>
-
-<br/><br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:173D32,50:702D48,100:B45B72&height=135&section=footer" width="100%" alt="Pie de página"/>
-
-<br/>
-
-**BLOOM SOFT ECUADOR**
-
-<sub>PROYECTO ACADÉMICO · FUNDAMENTOS DE SISTEMAS DE INFORMACIÓN · 2026</sub>
-
-<br/>
-
-**Diseñado con dedicación, creatividad y pasión por la tecnología.**
-
-<br/>
-
-© 2026 Bloom Soft Ecuador
+<sub>Pontificia Universidad Católica del Ecuador · Ingeniería en Sistemas de Información · Fundamentos de Sistemas de Información · 2026</sub>
 
 </div>

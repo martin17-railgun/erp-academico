@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-label="Bloom Soft - Rosa">
+<defs><linearGradient id="petal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7c6cf"/><stop offset="1" stop-color="#ae5575"/></linearGradient></defs>
+<rect width="88" height="88" rx="22" fill="#eff3eb"/>
+<path d="M42 62c-1-14-4-22-10-31" fill="none" stroke="#2f6a4b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M40 54Q20 36 15 48Q18 61 40 57ZM41 60Q56 43 67 50Q63 65 41 62" fill="#70a383"/>
+<path d="M39 44c-16 1-22-14-12-22 6-5 13-3 17 2 8-13 26-8 26 5 0 10-10 19-23 19-8 0-12-4-12-10 1-5 7-8 13-8 6 0 10 4 9 9" fill="url(#petal)" stroke="#ad5876" stroke-width="2" stroke-linecap="round"/>
+<path d="M36 31c6-8 17-8 23-2-6-2-11 0-14 5 5-1 9 2 9 5" fill="none" stroke="#f9d9df" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,11 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Tratamientos{% endblock %}{% block breadcrumb %}Producción / Tratamientos{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">MÓDULO 01 / PRODUCCIÓN</span><h1>Tratamientos <em>fitosanitarios.</em></h1><p>Registro TPS que actualiza automáticamente el inventario.</p></div>{% if perms.floricola.add_tratamiento %}<a href="{% url 'nuevo_tratamiento' %}" class="btn btn-primary">+ Nuevo tratamiento</a>{% endif %}</div>
+<div class="info-strip"><strong>FLUJO INTEGRADO</strong><span>Producción <b>→</b> Validación de stock <b>→</b> Movimiento de inventario <b>→</b> Costos</span></div>
+<section class="panel"><div class="panel-heading"><h3>Historial de tratamientos</h3><span class="muted">Registros más recientes</span></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Fecha</th><th>Bloque</th><th>Trabajador</th><th>Insumo</th><th>Cantidad</th><th>Costo</th><th>Movimiento</th><th>Registrado por</th></tr></thead><tbody>
+{% for t in tratamientos %}<tr><td><strong>TR-{{ t.pk }}</strong></td><td>{{ t.fecha|date:'d/m/Y' }}</td><td>{{ t.bloque.codigo }}</td><td>{{ t.trabajador.nombre }}</td><td>{{ t.insumo.nombre }}</td><td>{{ t.cantidad }} {{ t.insumo.unidad }}</td><td>${{ t.costo_total|floatformat:2 }}</td><td><span class="pill-ok">INV-{{ t.movimiento.pk }}</span></td><td>{{ t.registrado_por.username|default:"Sistema" }}</td></tr>
+{% empty %}<tr><td colspan="9" class="empty">Todavía no hay operaciones. Registra el primer tratamiento.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
