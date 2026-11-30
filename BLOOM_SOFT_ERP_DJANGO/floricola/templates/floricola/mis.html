@@ -1,0 +1,18 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Panel MIS{% endblock %}{% block breadcrumb %}Gerencia / MIS{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">INTELIGENCIA EMPRESARIAL / MIS</span><h1>Indicadores de <em>gestión.</em></h1><p>Indicadores calculados a partir de transacciones reales y un período definido.</p></div></div>
+<form method="get" class="filter-bar">{% for field in form %}<div class="filter-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>{% endfor %}<button type="submit" class="btn btn-primary">Aplicar período</button></form>
+{% if form.errors %}<div class="alert alert-error">{{ form.errors }}</div>{% endif %}
+{% if datos %}
+<div class="period">PERÍODO ANALIZADO · {{ datos.inicio|date:'d/m/Y' }} — {{ datos.fin|date:'d/m/Y' }}</div>
+<section class="metric-grid two">
+  <article class="metric special"><span class="metric-icon green">▥</span><span class="metric-label">INDICADOR 01</span><strong>{{ datos.consumo|floatformat:2 }}</strong><b>Consumo de insumos (unidades*)</b><div class="metric-explain"><strong>Fórmula:</strong> Σ cantidad de tratamientos del período.<br><strong>Pregunta:</strong> ¿Cuánto insumo se utilizó en este período?</div></article>
+  <article class="metric special"><span class="metric-icon rose">$</span><span class="metric-label">INDICADOR 02</span><strong>${{ datos.costo_insumos|floatformat:2 }}</strong><b>Costo de insumos consumidos</b><div class="metric-explain"><strong>Fórmula:</strong> Σ (cantidad × costo unitario aplicado).<br><strong>Pregunta:</strong> ¿Cuánto costaron los insumos utilizados?</div></article>
+</section>
+<p class="footnote muted">*La suma de cantidades es apropiada para insumos de una misma unidad de medida; los catálogos de demostración utilizan litros.</p>
+<div class="section-title"><div><span class="eyebrow">DESGLOSE</span><h2>Consumo por producto</h2></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Cantidad consumida</th><th>Costo total</th></tr></thead><tbody>{% for x in datos.por_insumo %}<tr><td>{{ x.insumo__nombre }}</td><td>{{ x.cantidad }} {{ x.insumo__unidad }}</td><td>${{ x.costo|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">No hay tratamientos para este período.</td></tr>{% endfor %}</tbody></table></div></section>
+<div class="mini-metrics"><div><span>Tallos cosechados</span><strong>{{ datos.tallos }}</strong></div><div><span>Costo mano de obra</span><strong>${{ datos.costo_mano_obra|floatformat:2 }}</strong></div><div><span>Tratamientos registrados</span><strong>{{ datos.operaciones }}</strong></div></div>
+{% else %}<div class="panel empty">Selecciona fechas y pulsa «Aplicar período» para calcular los indicadores.</div>{% endif %}
+{% endblock %}

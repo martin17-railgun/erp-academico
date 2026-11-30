@@ -1,0 +1,10 @@
+{% extends 'floricola/base.html' %}
+{% block title %}MongoDB{% endblock %}{% block breadcrumb %}Evidencias / MongoDB{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">PERSISTENCIA / EVIDENCIAS</span><h1>MongoDB <em>Atlas.</em></h1><p>Lectura real desde la colección MongoDB que recibe una proyección de cada tratamiento y su salida de inventario.</p></div></div>
+<section class="metric-grid two"><div class="metric"><span class="metric-label">ESTADO DE MONGODB</span><strong class="medium">{{ mongo.estado }}</strong><span class="muted">Configura MONGO_URI en .env para habilitarlo.</span></div><div class="metric"><span class="metric-label">DOCUMENTOS EN MONGO / TRANSACCIONES EN SQLITE</span><strong class="medium">{{ mongo.total }} / {{ sqlite }}</strong><span class="muted">Compara las cantidades para detectar documentos pendientes de sincronización.</span></div></section>
+<section class="panel"><div class="panel-heading"><h3>Documentos consultados con PyMongo</h3><span class="muted">Base: bloom_soft_erp · colección: flujo_tratamientos</span></div><div class="table-wrap"><table><thead><tr><th>Tratamiento</th><th>Fecha</th><th>Bloque</th><th>Insumo</th><th>Cantidad</th><th>Stock posterior</th></tr></thead><tbody>
+{% for d in mongo.registros %}<tr><td>{{ d.documento_id }}</td><td>{{ d.fecha }}</td><td>{{ d.bloque.codigo }}</td><td>{{ d.insumo.nombre }}</td><td>{{ d.cantidad }}</td><td>{{ d.movimiento.stock_posterior }}</td></tr>{% empty %}<tr><td colspan="6" class="empty">No hay documentos disponibles en MongoDB o no se configuró la conexión.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="info-strip"><strong>IMPORTANTE</strong><span>SQLite es el origen transaccional; MongoDB almacena una proyección de consulta. Son dos persistencias, no una transacción distribuida.</span></div>
+{% endblock %}

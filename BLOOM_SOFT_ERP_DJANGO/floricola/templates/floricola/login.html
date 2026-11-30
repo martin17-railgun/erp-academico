@@ -1,0 +1,12 @@
+{% load static %}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingresar · Bloom Soft Ecuador</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="{% static 'floricola/css/app.css' %}"></head>
+<body class="login-body"><section class="login-visual"><div class="login-brand"><img src="{% static 'floricola/img/rose.svg' %}" width="46" alt=""><strong>BLOOM SOFT <span>ECUADOR</span></strong></div>
+<div><span class="eyebrow light">SISTEMA INTEGRADO DE GESTIÓN FLORÍCOLA</span><h1>Una manera más inteligente de <em>cultivar el futuro.</em></h1><p>Procesos conectados. Información confiable. Decisiones con propósito.</p></div>
+<img src="{% static 'floricola/img/hero-roses.svg' %}" class="login-flowers" alt="Ilustración de rosas"><small>© 2026 BLOOM SOFT ECUADOR · PROYECTO ACADÉMICO</small></section>
+<section class="login-panel"><div class="login-card"><span class="eyebrow">ACCESO AL SISTEMA</span><h2>Bienvenido de nuevo.</h2><p>Inicia sesión con una cuenta creada por el administrador.</p>
+<form method="post">{% csrf_token %}{% if form.errors %}<div role="alert" class="alert alert-error">Usuario o contraseña incorrectos. Inténtalo nuevamente.</div>{% endif %}
+<div class="field"><label for="id_username">Usuario</label><input type="text" name="username" id="id_username" class="field-input" required autofocus autocomplete="username" placeholder="Tu usuario"></div>
+<div class="field"><label for="id_password">Contraseña</label><input type="password" name="password" id="id_password" class="field-input" required autocomplete="current-password" placeholder="••••••••"></div>
+<input type="hidden" name="next" value="{{ next }}"><button type="submit" class="btn btn-primary full">Ingresar al ERP →</button></form><div class="login-bottom">Acceso restringido · Django Authentication</div>
+</div></section></body></html>

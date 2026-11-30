@@ -1,0 +1,25 @@
+BLOOM SOFT ECUADOR — INSTALACION EN WINDOWS (PowerShell)
+
+1) Descomprimir ZIP; abrir terminal PowerShell en BLOOM_SOFT_ERP_DJANGO.
+2) Ejecutar:
+
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py cargar_demo
+.\.venv\Scripts\python.exe manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py runserver
+
+3) Abrir: http://127.0.0.1:8000/ingresar/
+4) Ingresar con la cuenta que creaste en createsuperuser.
+5) Probar el caso valido y excepcion descritos en docs/PRUEBAS_Y_SUSTENTACION.md
+6) Pruebas automáticas:
+
+.\.venv\Scripts\python.exe manage.py test floricola -v 2
+
+MONGODB: opcional; abrir .env, completar MONGO_URI y MONGO_DB,
+registrar una operación o ejecutar sincronizar_mongo y consultar
+la pantalla Evidencias / MongoDB. No subir .env al repositorio.
+
+Este paquete es un PROTOTIPO ACADEMICO. Requiere instalar dependencias.

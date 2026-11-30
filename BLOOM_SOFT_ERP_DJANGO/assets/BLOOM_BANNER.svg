@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="355" viewBox="0 0 1300 355">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153d33"/><stop offset=".6" stop-color="#294c42"/><stop offset="1" stop-color="#7f4159"/></linearGradient>
+ <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d3da"/><stop offset="1" stop-color="#c56e92"/></linearGradient>
+ <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".13"/></pattern>
+</defs>
+<rect width="1300" height="355" fill="url(#bg)" rx="22"/><rect width="1300" height="355" fill="url(#dots)" opacity=".6" rx="22"/>
+<rect x="52" y="47" width="6" height="254" rx="3" fill="#e3b2c0"/>
+<text x="99" y="108" font-family="Arial, sans-serif" fill="#d4e0d3" font-size="22" letter-spacing="11" font-weight="700">ERP FLORÍCOLA</text>
+<text x="93" y="208" font-family="Georgia,serif" fill="#ffffff" font-size="90" font-weight="700" letter-spacing="1">BLOOM SOFT</text>
+<text x="100" y="255" font-family="Arial,sans-serif" fill="#f5d5de" font-size="28" letter-spacing="17" font-weight="600">ECUADOR</text>
+<text x="99" y="304" font-family="Arial,sans-serif" fill="#c5d7cb" font-size="15" letter-spacing="1.3">Cultivamos innovación · Conectamos procesos</text>
+<g transform="translate(1090 167)">
+ <path d="M-4 144C2 58-30 4-54-36" fill="none" stroke="#b6d4bc" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-2 88C-56 77-71 47-55 36-24 35-2 64-2 88Z" fill="#65957b"/>
+ <path d="M-5 103C39 83 67 57 57 42 26 42-3 66-5 103Z" fill="#79ac8f"/>
+ <path d="M-55-20C-112-45-116-98-90-124c21-20 49-18 69-1 29-30 75-22 88 12 14 34-12 60-40 67-4 37-57 58-84 29-16-18-10-46 12-63 15-13 36-12 49-1-27-5-42 10-39 26 3 14 28 20 44 2" fill="url(#rose)" stroke="#f8dce5" stroke-width="3"/>
+ <path d="M-73-103C-43-125-9-115 4-87M-40-72C-14-87 14-70 10-51" fill="none" stroke="#fff1f5" stroke-width="8" stroke-linecap="round" opacity=".68"/>
+</g>
+</svg>

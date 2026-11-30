@@ -1,0 +1,15 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Inventarios{% endblock %}{% block breadcrumb %}Inventarios / Control de insumos{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">MÓDULO 02 / INVENTARIOS</span><h1>Control de <em>suministros.</em></h1><p>Existencias, ingresos y salidas vinculadas a tratamientos.</p></div>{% if perms.floricola.registrar_entrada %}<a href="{% url 'nueva_entrada' %}" class="btn btn-primary">+ Ingreso de insumo</a>{% endif %}</div>
+<section class="panel"><div class="panel-heading"><h3>Inventario actual</h3><span class="muted">Los valores cambian después del TPS.</span></div>
+<div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Tipo</th><th>Existencias</th><th>Mínimo</th><th>Precio unitario</th><th>Estado</th></tr></thead><tbody>
+{% for i in insumos %}<tr><td><strong>{{ i.codigo }}</strong></td><td>{{ i.nombre }}</td><td>{{ i.get_categoria_display }}</td><td>{{ i.stock }} {{ i.unidad }}</td><td>{{ i.stock_minimo }} {{ i.unidad }}</td><td>${{ i.costo_unitario|floatformat:2 }}</td><td>{% if i.stock_bajo %}<span class="pill-warning">Stock bajo</span>{% else %}<span class="pill-ok">Disponible</span>{% endif %}</td><td>{{ m.registrado_por.username|default:"Sistema" }}</td></tr>
+{% empty %}<tr><td colspan="8" class="empty">No se han cargado insumos. Ejecuta cargar_demo.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><div class="panel-heading"><h3>Kardex de movimientos</h3><span class="muted">Cada salida indica el tratamiento que la originó.</span></div>
+<div class="table-wrap"><table><thead><tr><th>Movimiento</th><th>Tipo</th><th>Insumo</th><th>Cantidad</th><th>Antes</th><th>Después</th><th>Origen / Referencia</th><th>Registrado por</th></tr></thead><tbody>
+{% for m in movimientos %}<tr><td><strong>INV-{{ m.pk }}</strong></td><td>{% if m.tipo == 'ENTRADA' %}<span class="pill-ok">Entrada</span>{% else %}<span class="pill-warning">Salida</span>{% endif %}</td><td>{{ m.insumo.nombre }}</td><td>{{ m.cantidad }} {{ m.insumo.unidad }}</td><td>{{ m.stock_anterior }}</td><td>{{ m.stock_posterior }}</td><td>{% if m.tratamiento_id %}TR-{{ m.tratamiento_id }}{% else %}{{ m.referencia }}{% endif %}</td><td>{{ m.registrado_por.username|default:"Sistema" }}</td></tr>
+{% empty %}<tr><td colspan="8" class="empty">No hay movimientos todavía.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

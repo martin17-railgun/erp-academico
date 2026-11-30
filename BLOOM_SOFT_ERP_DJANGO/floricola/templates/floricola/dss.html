@@ -1,0 +1,22 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Simulador DSS{% endblock %}{% block breadcrumb %}Gerencia / DSS{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">INTELIGENCIA EMPRESARIAL / DSS</span><h1>Decisiones con <em>evidencia.</em></h1><p>Compara dos alternativas técnicamente equivalentes y observa cómo cambia la recomendación al variar la dosis.</p></div></div>
+<section class="panel padded"><div class="panel-heading"><h3>Configurar escenario de aplicación</h3><span class="muted">Los precios y el stock provienen del inventario real del ERP.</span></div>
+<form method="get"><div class="form-grid three">{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for e in field.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>{% endfor %}</div>
+{% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+<div class="form-actions"><button class="btn btn-primary" type="submit">Comparar alternativas →</button></div></form></section>
+{% if resultado %}
+<section class="split alt-cards">
+{% for r in resultado.base.alternativas %}<article class="panel padded"><span class="eyebrow">ALTERNATIVA {{ forloop.counter }}</span><h3>{{ r.nombre }}</h3><div class="dss-cost">${{ r.costo|floatformat:2 }}</div><p>Necesario: <strong>{{ r.cantidad }} {{ r.unidad }}</strong></p><p>Stock disponible: <strong>{{ r.stock }} {{ r.unidad }}</strong></p>{% if r.factible %}<span class="pill-ok">Disponible</span>{% else %}<span class="pill-warning">No hay stock suficiente</span>{% endif %}</article>{% endfor %}
+</section>
+<section class="decision-box"><span class="eyebrow light">RECOMENDACIÓN · ESCENARIO BASE</span>
+{% if resultado.base.mejor %}<h2>Seleccionar {{ resultado.base.mejor.nombre }}</h2><p>Es la alternativa factible de menor costo para {{ resultado.bloques }} bloques, con una inversión estimada de <strong>${{ resultado.base.mejor.costo|floatformat:2 }}</strong>.</p>
+{% else %}<h2>No hay alternativa factible</h2><p>Ninguno de los insumos tiene existencias suficientes. Registra una entrada de inventario o reduce la dosis.</p>{% endif %}
+</section>
+<div class="section-title"><div><span class="eyebrow">SENSIBILIDAD</span><h2>¿Qué pasa si la dosis aumenta {{ resultado.aumento }} %?</h2></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Alternativa</th><th>Unidades requeridas</th><th>Costo proyectado</th><th>Restricción de stock</th></tr></thead><tbody>
+{% for r in resultado.sensibilidad.alternativas %}<tr><td><strong>{{ r.nombre }}</strong></td><td>{{ r.cantidad }} {{ r.unidad }}</td><td>${{ r.costo|floatformat:2 }}</td><td>{% if r.factible %}<span class="pill-ok">Cumple</span>{% else %}<span class="pill-warning">No cumple</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="decision-box pale"><span class="eyebrow">RECOMENDACIÓN CON CAMBIO DE SUPUESTO</span>{% if resultado.sensibilidad.mejor %}<h3>{{ resultado.sensibilidad.mejor.nombre }}</h3><p>Con el incremento de dosis, esta alternativa sigue siendo viable y tiene el menor costo: <strong>${{ resultado.sensibilidad.mejor.costo|floatformat:2 }}</strong>.</p>{% else %}<h3>Se requiere reabastecimiento</h3><p>El nuevo escenario deja sin disponibilidad a ambas alternativas; no se recomienda ejecutar el tratamiento hasta obtener stock.</p>{% endif %}</section>
+{% else %}<div class="panel padded"><p class="muted">Selecciona dos fungicidas del catálogo y ejecuta la comparación. La decisión se calcula con precios y existencias actuales.</p></div>{% endif %}
+{% endblock %}

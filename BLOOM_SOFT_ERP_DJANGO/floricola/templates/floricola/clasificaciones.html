@@ -1,0 +1,10 @@
+{% extends 'floricola/base.html' %}
+{% block title %}Postcosecha{% endblock %}{% block breadcrumb %}Producción / Clasificación{% endblock %}
+{% block content %}
+<div class="heading-row"><div><span class="eyebrow">MÓDULO 01 / POSTCOSECHA</span><h1>Clasificación <em>de tallos.</em></h1><p>Separa los tallos de cada cosecha según su destino, conservando la trazabilidad.</p></div>{% if perms.floricola.add_clasificacioncosecha %}<a href="{% url 'nueva_clasificacion' %}" class="btn btn-primary">+ Clasificar tallos</a>{% endif %}</div>
+<section class="panel"><div class="panel-heading"><h3>Historial de clasificación</h3><span class="muted">No se permite clasificar más tallos que los cosechados.</span></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Cosecha</th><th>Bloque</th><th>Categoría</th><th>Tallos</th><th>Registrado por</th></tr></thead><tbody>
+{% for c in clasificaciones %}<tr><td><strong>CL-{{ c.pk }}</strong></td><td>CO-{{ c.cosecha_id }}</td><td>{{ c.cosecha.bloque.codigo }}</td><td>{{ c.get_categoria_display }}</td><td>{{ c.cantidad }}</td><td>{{ c.registrado_por.username|default:"Sistema" }}</td></tr>
+{% empty %}<tr><td colspan="6" class="empty">Aún no se han clasificado tallos. Registra una cosecha y comienza aquí.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
