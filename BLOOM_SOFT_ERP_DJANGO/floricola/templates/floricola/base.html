@@ -20,33 +20,33 @@
     </a>
     <div class="nav-label">ESPACIO DE TRABAJO</div>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="{% url 'inicio' %}" class="{% if pagina == 'inicio' %}active{% endif %}"><span>◫</span> Inicio</a>
+      <a href="{% url 'inicio' %}" data-shortcut="1" class="{% if pagina == 'inicio' %}active{% endif %}"><span>◫</span> Inicio</a>
       {% if perms.floricola.view_tratamiento or perms.floricola.view_cosecha or perms.floricola.view_clasificacioncosecha or perms.floricola.view_insumo %}
       <div class="nav-label inner">OPERACIONES</div>
       {% endif %}
       {% if perms.floricola.view_tratamiento %}
-      <a href="{% url 'tratamientos' %}" class="{% if pagina == 'tratamientos' %}active{% endif %}"><span>✿</span> Tratamientos</a>
+      <a href="{% url 'tratamientos' %}" data-shortcut="2" class="{% if pagina == 'tratamientos' %}active{% endif %}"><span>✿</span> Tratamientos</a>
       {% endif %}
       {% if perms.floricola.view_cosecha %}
-      <a href="{% url 'cosechas' %}" class="{% if pagina == 'cosechas' %}active{% endif %}"><span>❀</span> Cosechas</a>
+      <a href="{% url 'cosechas' %}" data-shortcut="3" class="{% if pagina == 'cosechas' %}active{% endif %}"><span>❀</span> Cosechas</a>
       {% endif %}
       {% if perms.floricola.view_clasificacioncosecha %}
-      <a href="{% url 'clasificaciones' %}" class="{% if pagina == 'clasificaciones' %}active{% endif %}"><span>✾</span> Postcosecha</a>
+      <a href="{% url 'clasificaciones' %}" data-shortcut="4" class="{% if pagina == 'clasificaciones' %}active{% endif %}"><span>✾</span> Postcosecha</a>
       {% endif %}
       {% if perms.floricola.view_insumo %}
-      <a href="{% url 'inventario' %}" class="{% if pagina == 'inventario' %}active{% endif %}"><span>▤</span> Inventarios</a>
+      <a href="{% url 'inventario' %}" data-shortcut="5" class="{% if pagina == 'inventario' %}active{% endif %}"><span>▤</span> Inventarios</a>
       {% endif %}
       {% if perms.floricola.consultar_mis or perms.floricola.consultar_dss or perms.floricola.consultar_evidencias_mongo %}
       <div class="nav-label inner">INTELIGENCIA EMPRESARIAL</div>
       {% endif %}
       {% if perms.floricola.consultar_mis %}
-      <a href="{% url 'mis' %}" class="{% if pagina == 'mis' %}active{% endif %}"><span>▥</span> Panel gerencial · MIS</a>
+      <a href="{% url 'mis' %}" data-shortcut="6" class="{% if pagina == 'mis' %}active{% endif %}"><span>▥</span> Panel gerencial · MIS</a>
       {% endif %}
       {% if perms.floricola.consultar_dss %}
-      <a href="{% url 'dss' %}" class="{% if pagina == 'dss' %}active{% endif %}"><span>◈</span> Decisiones · DSS</a>
+      <a href="{% url 'dss' %}" data-shortcut="7" class="{% if pagina == 'dss' %}active{% endif %}"><span>◈</span> Decisiones · DSS</a>
       {% endif %}
       {% if perms.floricola.consultar_evidencias_mongo %}
-      <a href="{% url 'mongo' %}" class="{% if pagina == 'mongo' %}active{% endif %}"><span>⌘</span> MongoDB · Evidencias</a>
+      <a href="{% url 'mongo' %}" data-shortcut="8" class="{% if pagina == 'mongo' %}active{% endif %}"><span>⌘</span> MongoDB · Evidencias</a>
       {% endif %}
       {% if request.user.is_superuser %}
       <div class="nav-label inner">ADMINISTRACIÓN</div>
@@ -59,7 +59,7 @@
     <header class="topbar">
       <button class="mobile-menu" id="menuButton" type="button" aria-label="Abrir menú">☰</button>
       <div class="breadcrumb">Bloom Soft <span>/</span> {% block breadcrumb %}Inicio{% endblock %}</div>
-      <div class="top-right"><span class="tag-top">PROTOTIPO</span><span class="user-avatar">{{ request.user.username|slice:':1'|upper }}</span><span class="username">{{ request.user.username }} <small style="display:block;font-size:.65rem;font-weight:600;opacity:.65">{% if request.user.is_superuser %}ADMINISTRADOR{% else %}{% for grupo in request.user.groups.all %}{{ grupo.name|upper }}{% empty %}SIN ROL ASIGNADO{% endfor %}{% endif %}</small></span>
+      <div class="top-right"><button class="shortcut-trigger" id="shortcutsHelp" type="button" aria-haspopup="dialog" aria-controls="shortcutsDialog" title="Ver atajos de teclado (?)">⌨ <span>Atajos</span></button><span class="tag-top">PROTOTIPO</span><span class="user-avatar">{{ request.user.username|slice:':1'|upper }}</span><span class="username">{{ request.user.username }} <small class="user-role">{% if request.user.is_superuser %}ADMINISTRADOR{% else %}{% for grupo in request.user.groups.all %}{{ grupo.name|upper }}{% empty %}SIN ROL ASIGNADO{% endfor %}{% endif %}</small></span>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="logout" title="Cerrar sesión">Salir</button></form></div>
     </header>
     <main class="content">
@@ -71,6 +71,24 @@
     </main>
   </div>
 </div>
+<dialog class="shortcuts-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+  <div class="shortcuts-content">
+    <div class="shortcuts-header"><div><span class="eyebrow">NAVEGACIÓN RÁPIDA</span><h2 id="shortcutsTitle">Atajos de teclado</h2></div><button type="button" class="shortcuts-close" id="closeShortcuts" aria-label="Cerrar ayuda de atajos">✕</button></div>
+    <p class="muted">Usa estos atajos fuera de los campos de texto. Solo funcionan los módulos permitidos para tu usuario.</p>
+    <div class="shortcuts-list">
+      <div><span>Inicio</span><span><kbd>Alt</kbd> + <kbd>1</kbd></span></div>
+      {% if perms.floricola.view_tratamiento %}<div><span>Tratamientos</span><span><kbd>Alt</kbd> + <kbd>2</kbd></span></div>{% endif %}
+      {% if perms.floricola.view_cosecha %}<div><span>Cosechas</span><span><kbd>Alt</kbd> + <kbd>3</kbd></span></div>{% endif %}
+      {% if perms.floricola.view_clasificacioncosecha %}<div><span>Postcosecha</span><span><kbd>Alt</kbd> + <kbd>4</kbd></span></div>{% endif %}
+      {% if perms.floricola.view_insumo %}<div><span>Inventarios</span><span><kbd>Alt</kbd> + <kbd>5</kbd></span></div>{% endif %}
+      {% if perms.floricola.consultar_mis %}<div><span>Panel MIS</span><span><kbd>Alt</kbd> + <kbd>6</kbd></span></div>{% endif %}
+      {% if perms.floricola.consultar_dss %}<div><span>Simulador DSS</span><span><kbd>Alt</kbd> + <kbd>7</kbd></span></div>{% endif %}
+      {% if perms.floricola.consultar_evidencias_mongo %}<div><span>MongoDB</span><span><kbd>Alt</kbd> + <kbd>8</kbd></span></div>{% endif %}
+      <div><span>Mostrar esta ayuda</span><span><kbd>?</kbd></span></div>
+      <div><span>Cerrar ayuda o menú</span><span><kbd>Esc</kbd></span></div>
+    </div>
+  </div>
+</dialog>
 <script src="{% static 'floricola/js/app.js' %}"></script>
 </body>
 </html>
