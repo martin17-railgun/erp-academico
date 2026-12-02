@@ -10,6 +10,19 @@
 <section class="split alt-cards">
 {% for r in resultado.base.alternativas %}<article class="panel padded"><span class="eyebrow">ALTERNATIVA {{ forloop.counter }}</span><h3>{{ r.nombre }}</h3><div class="dss-cost">${{ r.costo|floatformat:2 }}</div><p>Necesario: <strong>{{ r.cantidad }} {{ r.unidad }}</strong></p><p>Stock disponible: <strong>{{ r.stock }} {{ r.unidad }}</strong></p>{% if r.factible %}<span class="pill-ok">Disponible</span>{% else %}<span class="pill-warning">No hay stock suficiente</span>{% endif %}</article>{% endfor %}
 </section>
+
+<section class="panel chart-panel" aria-label="Gráfico de costos del escenario base">
+  <div class="panel-heading"><div><span class="eyebrow">COMPARATIVA VISUAL</span><h3>Costos del escenario base</h3></div></div>
+  <div class="chart-rows" data-chart="bars">
+    {% for item in resultado.base.alternativas %}
+    <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
+      <div class="chart-row-head"><span class="chart-name">{{ item.nombre }} {% if not item.factible %}<span class="chart-unavailable">(sin stock suficiente)</span>{% endif %}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
+      <div class="chart-track" aria-hidden="true"><div class="chart-fill {% if item.factible %}chart-fill-green{% else %}chart-fill-unavailable{% endif %}"></div></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="chart-caption">La barra indica costo estimado. El color atenuado señala una alternativa no disponible.</p>
+</section>
 <section class="decision-box"><span class="eyebrow light">RECOMENDACIÓN · ESCENARIO BASE</span>
 {% if resultado.base.mejor %}<h2>Seleccionar {{ resultado.base.mejor.nombre }}</h2><p>Es la alternativa factible de menor costo para {{ resultado.bloques }} bloques, con una inversión estimada de <strong>${{ resultado.base.mejor.costo|floatformat:2 }}</strong>.</p>
 {% else %}<h2>No hay alternativa factible</h2><p>Ninguno de los insumos tiene existencias suficientes. Registra una entrada de inventario o reduce la dosis.</p>{% endif %}
@@ -17,6 +30,19 @@
 <div class="section-title"><div><span class="eyebrow">SENSIBILIDAD</span><h2>¿Qué pasa si la dosis aumenta {{ resultado.aumento }} %?</h2></div></div>
 <section class="panel"><div class="table-wrap"><table><thead><tr><th>Alternativa</th><th>Unidades requeridas</th><th>Costo proyectado</th><th>Restricción de stock</th></tr></thead><tbody>
 {% for r in resultado.sensibilidad.alternativas %}<tr><td><strong>{{ r.nombre }}</strong></td><td>{{ r.cantidad }} {{ r.unidad }}</td><td>${{ r.costo|floatformat:2 }}</td><td>{% if r.factible %}<span class="pill-ok">Cumple</span>{% else %}<span class="pill-warning">No cumple</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>
+
+<section class="panel chart-panel" aria-label="Gráfico de costos con cambio de dosis">
+  <div class="panel-heading"><div><span class="eyebrow">CAMBIO DE SUPUESTO</span><h3>Costos con dosis +{{ resultado.aumento }} %</h3></div></div>
+  <div class="chart-rows" data-chart="bars">
+    {% for item in resultado.sensibilidad.alternativas %}
+    <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
+      <div class="chart-row-head"><span class="chart-name">{{ item.nombre }} {% if not item.factible %}<span class="chart-unavailable">(sin stock suficiente)</span>{% endif %}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
+      <div class="chart-track" aria-hidden="true"><div class="chart-fill {% if item.factible %}chart-fill-rose{% else %}chart-fill-unavailable{% endif %}"></div></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="chart-caption">Comparación de precios proyectados y viabilidad según el stock actual.</p>
+</section>
 <section class="decision-box pale"><span class="eyebrow">RECOMENDACIÓN CON CAMBIO DE SUPUESTO</span>{% if resultado.sensibilidad.mejor %}<h3>{{ resultado.sensibilidad.mejor.nombre }}</h3><p>Con el incremento de dosis, esta alternativa sigue siendo viable y tiene el menor costo: <strong>${{ resultado.sensibilidad.mejor.costo|floatformat:2 }}</strong>.</p>{% else %}<h3>Se requiere reabastecimiento</h3><p>El nuevo escenario deja sin disponibilidad a ambas alternativas; no se recomienda ejecutar el tratamiento hasta obtener stock.</p>{% endif %}</section>
 {% else %}<div class="panel padded"><p class="muted">Selecciona dos fungicidas del catálogo y ejecuta la comparación. La decisión se calcula con precios y existencias actuales.</p></div>{% endif %}
 {% endblock %}

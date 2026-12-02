@@ -11,6 +11,33 @@
   <article class="metric special"><span class="metric-icon rose">$</span><span class="metric-label">INDICADOR 02</span><strong>${{ datos.costo_insumos|floatformat:2 }}</strong><b>Costo de insumos consumidos</b><div class="metric-explain"><strong>Fórmula:</strong> Σ (cantidad × costo unitario aplicado).<br><strong>Pregunta:</strong> ¿Cuánto costaron los insumos utilizados?</div></article>
 </section>
 <p class="footnote muted">*La suma de cantidades es apropiada para insumos de una misma unidad de medida; los catálogos de demostración utilizan litros.</p>
+
+<section class="charts-grid" aria-label="Gráficos gerenciales del período">
+  <article class="panel chart-panel">
+    <div class="panel-heading"><div><span class="eyebrow">GRÁFICO DE CONSUMO</span><h3>Consumo por insumo</h3></div></div>
+    <div class="chart-rows" data-chart="bars">
+      {% for item in datos.por_insumo %}
+      <div class="chart-row" data-value="{{ item.cantidad|floatformat:'2u' }}">
+        <div class="chart-row-head"><span class="chart-name">{{ item.insumo__nombre }}</span><strong>{{ item.cantidad|floatformat:2 }} {{ item.insumo__unidad }}</strong></div>
+        <div class="chart-track" aria-hidden="true"><div class="chart-fill chart-fill-green"></div></div>
+      </div>
+      {% empty %}<p class="empty">Todavía no hay consumos para graficar.</p>{% endfor %}
+    </div>
+    <p class="chart-caption">Compara cantidades solamente entre insumos con la misma unidad.</p>
+  </article>
+  <article class="panel chart-panel">
+    <div class="panel-heading"><div><span class="eyebrow">GRÁFICO DE COSTOS</span><h3>Gasto por insumo</h3></div></div>
+    <div class="chart-rows" data-chart="bars">
+      {% for item in datos.por_insumo %}
+      <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
+        <div class="chart-row-head"><span class="chart-name">{{ item.insumo__nombre }}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
+        <div class="chart-track" aria-hidden="true"><div class="chart-fill chart-fill-rose"></div></div>
+      </div>
+      {% empty %}<p class="empty">Todavía no hay costos para graficar.</p>{% endfor %}
+    </div>
+    <p class="chart-caption">Valores obtenidos de los costos reales de tratamientos del período.</p>
+  </article>
+</section>
 <div class="section-title"><div><span class="eyebrow">DESGLOSE</span><h2>Consumo por producto</h2></div></div>
 <section class="panel"><div class="table-wrap"><table><thead><tr><th>Insumo</th><th>Cantidad consumida</th><th>Costo total</th></tr></thead><tbody>{% for x in datos.por_insumo %}<tr><td>{{ x.insumo__nombre }}</td><td>{{ x.cantidad }} {{ x.insumo__unidad }}</td><td>${{ x.costo|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">No hay tratamientos para este período.</td></tr>{% endfor %}</tbody></table></div></section>
 <div class="mini-metrics"><div><span>Tallos cosechados</span><strong>{{ datos.tallos }}</strong></div><div><span>Costo mano de obra</span><strong>${{ datos.costo_mano_obra|floatformat:2 }}</strong></div><div><span>Tratamientos registrados</span><strong>{{ datos.operaciones }}</strong></div></div>

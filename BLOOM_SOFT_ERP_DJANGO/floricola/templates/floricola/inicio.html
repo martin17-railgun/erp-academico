@@ -25,6 +25,21 @@
 </section>
 <p class="muted footnote">*El consumo suma cantidades; compare productos con la misma unidad para interpretarlo.</p>
 {% endif %}
+
+{% if resumen.por_insumo %}
+<section class="panel chart-panel chart-home" aria-label="Gráfico de costo por insumo durante este mes">
+  <div class="panel-heading"><div><span class="eyebrow">VISUALIZACIÓN DE DATOS</span><h3>Costo de tratamientos por insumo</h3></div><a href="{% url 'mis' %}" class="link">Análisis detallado →</a></div>
+  <div class="chart-rows" data-chart="bars">
+    {% for item in resumen.por_insumo %}
+    <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
+      <div class="chart-row-head"><span class="chart-name">{{ item.insumo__nombre }}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
+      <div class="chart-track" aria-hidden="true"><div class="chart-fill chart-fill-green"></div></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="chart-caption">Costos acumulados del mes actual, calculados desde los tratamientos del ERP.</p>
+</section>
+{% endif %}
 {% if puede_tratamientos or puede_stock %}<div class="split">
   {% if puede_tratamientos %}<section class="panel"><div class="panel-heading"><div><span class="eyebrow">TRAZABILIDAD</span><h3>Tratamientos recientes</h3></div><a class="link" href="{% url 'tratamientos' %}">Ver todos →</a></div>
   <div class="table-wrap"><table><thead><tr><th>Registro</th><th>Bloque</th><th>Insumo</th><th>Consumo</th></tr></thead><tbody>
