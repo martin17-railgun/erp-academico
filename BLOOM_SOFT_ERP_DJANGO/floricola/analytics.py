@@ -19,6 +19,8 @@ def indicadores(inicio, fin):
         'tallos': cosechas['tallos'] or 0,
         'costo_mano_obra': cosechas['costo'] or Decimal('0.00'),
         'por_insumo': por_insumo,
+        'max_cantidad_insumo': max((x['cantidad'] for x in por_insumo), default=Decimal('1.00')) or Decimal('1.00'),
+        'max_costo_insumo': max((x['costo'] for x in por_insumo), default=Decimal('1.00')) or Decimal('1.00'),
     }
 
 
@@ -40,6 +42,6 @@ def comparar(a, b, dosis_a, dosis_b, bloques, aumento=Decimal('20.00')):
             })
         viables = [x for x in resultados if x['factible']]
         mejor = min(viables, key=lambda x:(x['costo'], x['codigo'])) if viables else None
-        return {'alternativas': resultados, 'mejor': mejor, 'porcentaje': pct}
+        return {'alternativas': resultados, 'mejor': mejor, 'porcentaje': pct, 'max_costo': max((x['costo'] for x in resultados), default=Decimal('1.00')) or Decimal('1.00')}
     return {'base': evaluar(Decimal('0')), 'sensibilidad': evaluar(Decimal(aumento)),
             'bloques': bloques, 'aumento': aumento}

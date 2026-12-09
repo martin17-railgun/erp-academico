@@ -13,15 +13,8 @@
 
 <section class="panel chart-panel" aria-label="Gráfico de costos del escenario base">
   <div class="panel-heading"><div><span class="eyebrow">COMPARATIVA VISUAL</span><h3>Costos del escenario base</h3></div></div>
-  <div class="chart-rows" data-chart="bars">
-    {% for item in resultado.base.alternativas %}
-    <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
-      <div class="chart-row-head"><span class="chart-name">{{ item.nombre }} {% if not item.factible %}<span class="chart-unavailable">(sin stock suficiente)</span>{% endif %}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
-      <div class="chart-track" aria-hidden="true"><div class="chart-fill {% if item.factible %}chart-fill-green{% else %}chart-fill-unavailable{% endif %}"></div></div>
-    </div>
-    {% endfor %}
-  </div>
-  <p class="chart-caption">La barra indica costo estimado. El color atenuado señala una alternativa no disponible.</p>
+  <div class="chart-rows" style="display:grid;gap:8px">{% for item in resultado.base.alternativas %}<div class="chart-row" style="display:block;min-width:0;margin:0 0 15px;padding:5px 0"><div class="chart-row-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:15px"><span class="chart-name" style="font-weight:700;color:#24513f">{{ item.nombre }} {% if not item.factible %}<span style='font-weight:500;color:#995c46'>(sin stock suficiente)</span>{% endif %}</span><strong style="font-size:16px;color:#284939">${{ item.costo|floatformat:2 }}</strong></div><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="34" viewBox="0 0 1000 34" preserveAspectRatio="none" role="img" aria-label="Costo de {{ item.nombre }} {{ item.costo|floatformat:2 }} dólares" style="display:block;width:100%;height:34px"><rect x="0" y="4" width="1000" height="26" rx="13" fill="#e8eeea"></rect><rect x="0" y="4" width="{% widthratio item.costo resultado.base.max_costo 1000 %}" height="26" rx="13" fill="{% if item.factible %}#247f5a{% else %}#a3aaa5{% endif %}"></rect></svg></div>{% empty %}<p class="empty">No hay alternativas.</p>{% endfor %}</div>
+<p class="chart-caption">La barra indica costo estimado. El color atenuado señala una alternativa no disponible.</p>
 </section>
 <section class="decision-box"><span class="eyebrow light">RECOMENDACIÓN · ESCENARIO BASE</span>
 {% if resultado.base.mejor %}<h2>Seleccionar {{ resultado.base.mejor.nombre }}</h2><p>Es la alternativa factible de menor costo para {{ resultado.bloques }} bloques, con una inversión estimada de <strong>${{ resultado.base.mejor.costo|floatformat:2 }}</strong>.</p>
@@ -33,15 +26,8 @@
 
 <section class="panel chart-panel" aria-label="Gráfico de costos con cambio de dosis">
   <div class="panel-heading"><div><span class="eyebrow">CAMBIO DE SUPUESTO</span><h3>Costos con dosis +{{ resultado.aumento }} %</h3></div></div>
-  <div class="chart-rows" data-chart="bars">
-    {% for item in resultado.sensibilidad.alternativas %}
-    <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
-      <div class="chart-row-head"><span class="chart-name">{{ item.nombre }} {% if not item.factible %}<span class="chart-unavailable">(sin stock suficiente)</span>{% endif %}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
-      <div class="chart-track" aria-hidden="true"><div class="chart-fill {% if item.factible %}chart-fill-rose{% else %}chart-fill-unavailable{% endif %}"></div></div>
-    </div>
-    {% endfor %}
-  </div>
-  <p class="chart-caption">Comparación de precios proyectados y viabilidad según el stock actual.</p>
+  <div class="chart-rows" style="display:grid;gap:8px">{% for item in resultado.sensibilidad.alternativas %}<div class="chart-row" style="display:block;min-width:0;margin:0 0 15px;padding:5px 0"><div class="chart-row-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:15px"><span class="chart-name" style="font-weight:700;color:#24513f">{{ item.nombre }} {% if not item.factible %}<span style='font-weight:500;color:#995c46'>(sin stock suficiente)</span>{% endif %}</span><strong style="font-size:16px;color:#284939">${{ item.costo|floatformat:2 }}</strong></div><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="34" viewBox="0 0 1000 34" preserveAspectRatio="none" role="img" aria-label="Costo de {{ item.nombre }} {{ item.costo|floatformat:2 }} dólares" style="display:block;width:100%;height:34px"><rect x="0" y="4" width="1000" height="26" rx="13" fill="#e8eeea"></rect><rect x="0" y="4" width="{% widthratio item.costo resultado.sensibilidad.max_costo 1000 %}" height="26" rx="13" fill="{% if item.factible %}#a14666{% else %}#a3aaa5{% endif %}"></rect></svg></div>{% empty %}<p class="empty">No hay alternativas.</p>{% endfor %}</div>
+<p class="chart-caption">Comparación de precios proyectados y viabilidad según el stock actual.</p>
 </section>
 <section class="decision-box pale"><span class="eyebrow">RECOMENDACIÓN CON CAMBIO DE SUPUESTO</span>{% if resultado.sensibilidad.mejor %}<h3>{{ resultado.sensibilidad.mejor.nombre }}</h3><p>Con el incremento de dosis, esta alternativa sigue siendo viable y tiene el menor costo: <strong>${{ resultado.sensibilidad.mejor.costo|floatformat:2 }}</strong>.</p>{% else %}<h3>Se requiere reabastecimiento</h3><p>El nuevo escenario deja sin disponibilidad a ambas alternativas; no se recomienda ejecutar el tratamiento hasta obtener stock.</p>{% endif %}</section>
 {% else %}<div class="panel padded"><p class="muted">Selecciona dos fungicidas del catálogo y ejecuta la comparación. La decisión se calcula con precios y existencias actuales.</p></div>{% endif %}
