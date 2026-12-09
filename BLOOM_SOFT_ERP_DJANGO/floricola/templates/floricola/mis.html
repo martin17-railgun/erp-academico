@@ -9,27 +9,13 @@
 <section class="charts-grid" aria-label="Gráficos gerenciales del período">
   <article class="panel chart-panel">
     <div class="panel-heading"><div><span class="eyebrow">GRÁFICO DE CONSUMO</span><h3>Consumo por insumo</h3></div></div>
-    <div class="chart-rows" data-chart="bars">
-      {% for item in datos.por_insumo %}
-      <div class="chart-row" data-value="{{ item.cantidad|floatformat:'2u' }}">
-        <div class="chart-row-head"><span class="chart-name">{{ item.insumo__nombre }}</span><strong>{{ item.cantidad|floatformat:2 }} {{ item.insumo__unidad }}</strong></div>
-        <div class="chart-track" aria-hidden="true"><div class="chart-fill chart-fill-green"></div></div>
-      </div>
-      {% empty %}<p class="empty">Todavía no hay consumos para graficar.</p>{% endfor %}
-    </div>
-    <p class="chart-caption">Compara cantidades solamente entre insumos con la misma unidad.</p>
+    <div class="chart-rows" style="display:grid;gap:8px">{% for item in datos.por_insumo %}<div class="chart-row" style="display:block;min-width:0;margin:0 0 15px;padding:5px 0"><div class="chart-row-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:15px"><span class="chart-name" style="font-weight:700;color:#24513f">{{ item.insumo__nombre }}</span><strong style="font-size:16px;color:#284939">{{ item.cantidad|floatformat:2 }} {{ item.insumo__unidad }}</strong></div><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="34" viewBox="0 0 1000 34" preserveAspectRatio="none" role="img" aria-label="Consumo {{ item.insumo__nombre }} {{ item.cantidad|floatformat:2 }} {{ item.insumo__unidad }}" style="display:block;width:100%;height:34px"><rect x="0" y="4" width="1000" height="26" rx="13" fill="#e8eeea"></rect><rect x="0" y="4" width="{% widthratio item.cantidad datos.max_cantidad_insumo 1000 %}" height="26" rx="13" fill="#247f5a"></rect></svg></div>{% empty %}<p class="empty">No hay consumos para graficar.</p>{% endfor %}</div>
+<p class="chart-caption">Compara cantidades solamente entre insumos con la misma unidad.</p>
   </article>
   <article class="panel chart-panel">
     <div class="panel-heading"><div><span class="eyebrow">GRÁFICO DE COSTOS</span><h3>Gasto por insumo</h3></div></div>
-    <div class="chart-rows" data-chart="bars">
-      {% for item in datos.por_insumo %}
-      <div class="chart-row" data-value="{{ item.costo|floatformat:'2u' }}">
-        <div class="chart-row-head"><span class="chart-name">{{ item.insumo__nombre }}</span><strong>${{ item.costo|floatformat:2 }}</strong></div>
-        <div class="chart-track" aria-hidden="true"><div class="chart-fill chart-fill-rose"></div></div>
-      </div>
-      {% empty %}<p class="empty">Todavía no hay costos para graficar.</p>{% endfor %}
-    </div>
-    <p class="chart-caption">Valores obtenidos de los costos reales de tratamientos del período.</p>
+    <div class="chart-rows" style="display:grid;gap:8px">{% for item in datos.por_insumo %}<div class="chart-row" style="display:block;min-width:0;margin:0 0 15px;padding:5px 0"><div class="chart-row-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:15px"><span class="chart-name" style="font-weight:700;color:#24513f">{{ item.insumo__nombre }}</span><strong style="font-size:16px;color:#284939">${{ item.costo|floatformat:2 }}</strong></div><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="34" viewBox="0 0 1000 34" preserveAspectRatio="none" role="img" aria-label="Costo {{ item.insumo__nombre }} {{ item.costo|floatformat:2 }} dólares" style="display:block;width:100%;height:34px"><rect x="0" y="4" width="1000" height="26" rx="13" fill="#e8eeea"></rect><rect x="0" y="4" width="{% widthratio item.costo datos.max_costo_insumo 1000 %}" height="26" rx="13" fill="#a14666"></rect></svg></div>{% empty %}<p class="empty">No hay costos para graficar.</p>{% endfor %}</div>
+<p class="chart-caption">Valores obtenidos de los costos reales de tratamientos del período.</p>
   </article>
 </section>
 <section class="metric-grid two">
