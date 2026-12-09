@@ -73,13 +73,13 @@ Los indicadores tienen fechas inicial y final seleccionables. Los insumos de dem
 |---|---|
 | BPMN proceso actual AS-IS (editable) | [`BPMN_AS_IS.bpmn`](docs/BPMN_AS_IS.bpmn) |
 | BPMN proceso propuesto TO-BE (editable) | [`BPMN_TO_BE.bpmn`](docs/BPMN_TO_BE.bpmn) |
-| Vista previa AS-IS | [Ver diagrama](docs/BPMN_AS_IS.svg) |
-| Vista previa TO-BE | [Ver diagrama](docs/BPMN_TO_BE.svg) |
+| Vista previa AS-IS | [Ver diagrama](docs/BPMN_AS_IS.webp) |
+| Vista previa TO-BE | [Ver diagrama](docs/BPMN_TO_BE.webp) |
 | Entidades, claves, relaciones y ER | [`MODELO_DATOS.md`](docs/MODELO_DATOS.md) |
 
 **Vista previa del proceso TO-BE**
 
-![BPMN TO-BE](docs/BPMN_TO_BE.svg)
+![BPMN TO-BE](docs/BPMN_TO_BE.webp)
 
 Los archivos `.bpmn` pueden abrirse en herramientas compatibles con BPMN 2.0, como bpmn.io o Camunda Modeler.
 
