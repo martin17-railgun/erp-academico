@@ -339,8 +339,8 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 | **Análisis y justificación del ERP** | [docs/ANALISIS_ERP.md](BLOOM_SOFT_ERP_DJANGO/docs/ANALISIS_ERP.md) |
 | **BPMN AS-IS (editable)** | [docs/BPMN_AS_IS.bpmn](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_AS_IS.bpmn) |
 | **BPMN TO-BE (editable)** | [docs/BPMN_TO_BE.bpmn](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.bpmn) |
-| **Vista previa BPMN AS-IS** | [Ver SVG](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_AS_IS.svg) |
-| **Vista previa BPMN TO-BE** | [Ver SVG](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.svg) |
+| **Vista previa BPMN AS-IS** | [Ver diagrama](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_AS_IS.webp) |
+| **Vista previa BPMN TO-BE** | [Ver diagrama](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.webp) |
 | **Modelo de datos y relaciones** | [docs/MODELO_DATOS.md](BLOOM_SOFT_ERP_DJANGO/docs/MODELO_DATOS.md) |
 | **Guía de pruebas y sustentación** | [docs/PRUEBAS_Y_SUSTENTACION.md](BLOOM_SOFT_ERP_DJANGO/docs/PRUEBAS_Y_SUSTENTACION.md) |
 | **Roles y permisos** | [docs/GUIA_USUARIOS_Y_PERMISOS.md](BLOOM_SOFT_ERP_DJANGO/docs/GUIA_USUARIOS_Y_PERMISOS.md) |
@@ -351,7 +351,7 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 **Vista previa del proceso propuesto:**
 
 <div align="center">
-<img src="BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.svg" alt="BPMN TO-BE del proceso integrado de la florícola" width="95%" />
+<img src="BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.webp" alt="BPMN TO-BE del proceso integrado de la florícola" width="95%" />
 </div>
 
 ### Registro de integrantes
