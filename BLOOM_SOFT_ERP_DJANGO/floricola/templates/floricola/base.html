@@ -22,7 +22,7 @@
     <nav class="nav" aria-label="Navegación principal">
       <a href="{% url 'inicio' %}" data-shortcut="1" class="{% if pagina == 'inicio' %}active{% endif %}"><span>◫</span> Inicio</a>
       {% if perms.floricola.view_tratamiento or perms.floricola.view_cosecha or perms.floricola.view_clasificacioncosecha or perms.floricola.view_insumo %}
-      <div class="nav-label inner">OPERACIONES</div>
+      <div class="nav-label inner">SISTEMA TRANSACCIONAL · TPS</div>
       {% endif %}
       {% if perms.floricola.view_tratamiento %}
       <a href="{% url 'tratamientos' %}" data-shortcut="2" class="{% if pagina == 'tratamientos' %}active{% endif %}"><span>✿</span> Tratamientos</a>
