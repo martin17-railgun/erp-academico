@@ -166,8 +166,6 @@ Los usuarios del ERP representan **funciones empresariales**; no se deben confun
 | **Gerencia** | `gerencia01` | Consultas de inventario, MIS, DSS y evidencias MongoDB |
 
 Para cambiar de rol, use **Salir** en la esquina superior derecha e ingrese con la otra cuenta. Un intento de acceder a una vista no autorizada produce una respuesta **403**; no basta con ocultar el botón del menú.
-Contraseña de todos los roles lticPUCE24
-Contraseña de codespace 1708babys3
 
 > Las contraseñas se entregan **solo mediante un canal privado o son creadas por el propio evaluador**. Nunca se escriben en este README ni en archivos versionados.
 
@@ -343,6 +341,7 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 | **Vista previa BPMN TO-BE** | [Ver diagrama](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.webp) |
 | **Modelo de datos y relaciones** | [docs/MODELO_DATOS.md](BLOOM_SOFT_ERP_DJANGO/docs/MODELO_DATOS.md) |
 | **Guía de pruebas y sustentación** | [docs/PRUEBAS_Y_SUSTENTACION.md](BLOOM_SOFT_ERP_DJANGO/docs/PRUEBAS_Y_SUSTENTACION.md) |
+| **Estado de evidencias para la entrega** | [docs/EVIDENCIAS_ENTREGA.md](BLOOM_SOFT_ERP_DJANGO/docs/EVIDENCIAS_ENTREGA.md) |
 | **Roles y permisos** | [docs/GUIA_USUARIOS_Y_PERMISOS.md](BLOOM_SOFT_ERP_DJANGO/docs/GUIA_USUARIOS_Y_PERMISOS.md) |
 | **Registro de aportes del equipo** | [docs/REGISTRO_EQUIPO.md](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md) |
 | **Seguridad y entrega GitHub** | [docs/SEGURIDAD_Y_GITHUB.md](BLOOM_SOFT_ERP_DJANGO/docs/SEGURIDAD_Y_GITHUB.md) |
@@ -363,6 +362,14 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 | **Daniel Pillajo** | Integrante del equipo de desarrollo |
 
 Los **roles definitivos, tareas realizadas y enlaces a commits o Pull Requests** deben completarse con evidencias verificables en [`REGISTRO_EQUIPO.md`](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md). Los roles operativos del ERP no sustituyen este registro académico.
+
+---
+
+## 📸 Capturas que faltan adjuntar
+
+La guía del profesor exige **demostrar** un caso válido, una excepción, el efecto entre módulos y el uso de los registros en MIS y DSS. El código y los manuales están versionados, pero **todavía no hay capturas de esas operaciones** bajo `docs/evidencias/` en este repositorio.
+
+**Antes de la entrega:** generar las capturas reales indicadas en [EVIDENCIAS_ENTREGA.md](BLOOM_SOFT_ERP_DJANGO/docs/EVIDENCIAS_ENTREGA.md), agregarlas al repositorio y enlazarlas en el README. No reemplazar capturas de una ejecución real con ejemplos inventados.
 
 ---
 
@@ -394,6 +401,9 @@ Los tests incluyen operaciones válidas, rechazos por stock, cálculos MIS/DSS y
 ---
 
 ## 🔐 Seguridad y condiciones de evaluación
+
+> **Aviso de seguridad (10/12/2026):** se retiraron contraseñas que habían quedado publicadas en una versión anterior de este README. Los valores expuestos deben **cambiarse** en Django y en cualquier cuenta donde se reutilizaron. Eliminar una línea no borra su presencia en el historial de commits; no reutilizar esas credenciales. Entregar accesos de evaluación en privado o pedir al docente que cree sus propias cuentas desde el README.
+
 
 - **No se versionan** `.env`, `db.sqlite3`, `.venv/`, contraseñas, tokens ni cadenas de conexión a Atlas.
 - El proyecto utiliza autenticación de Django y protección CSRF en formularios.
