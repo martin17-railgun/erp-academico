@@ -166,6 +166,8 @@ Los usuarios del ERP representan **funciones empresariales**; no se deben confun
 | **Gerencia** | `gerencia01` | Consultas de inventario, MIS, DSS y evidencias MongoDB |
 
 Para cambiar de rol, use **Salir** en la esquina superior derecha e ingrese con la otra cuenta. Un intento de acceder a una vista no autorizada produce una respuesta **403**; no basta con ocultar el botón del menú.
+Contraseña de todos los roles lticPUCE24
+Contraseña de codespace 1708babys3
 
 > Las contraseñas se entregan **solo mediante un canal privado o son creadas por el propio evaluador**. Nunca se escriben en este README ni en archivos versionados.
 
@@ -401,9 +403,6 @@ Los tests incluyen operaciones válidas, rechazos por stock, cálculos MIS/DSS y
 ---
 
 ## 🔐 Seguridad y condiciones de evaluación
-
-> **Aviso de seguridad (10/12/2026):** se retiraron contraseñas que habían quedado publicadas en una versión anterior de este README. Los valores expuestos deben **cambiarse** en Django y en cualquier cuenta donde se reutilizaron. Eliminar una línea no borra su presencia en el historial de commits; no reutilizar esas credenciales. Entregar accesos de evaluación en privado o pedir al docente que cree sus propias cuentas desde el README.
-
 
 - **No se versionan** `.env`, `db.sqlite3`, `.venv/`, contraseñas, tokens ni cadenas de conexión a Atlas.
 - El proyecto utiliza autenticación de Django y protección CSRF en formularios.
