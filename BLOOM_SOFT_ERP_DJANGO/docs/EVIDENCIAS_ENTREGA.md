@@ -48,7 +48,7 @@
 
 - [ ] Los tres integrantes verificaron sus nombres, roles, tareas realizadas y enlaces.
 - [ ] Las capturas efectivamente aparecen en GitHub y son legibles.
-- [ ] No existen credenciales ni cadenas de conexión visibles en las imágenes o el README.
+- [ ] Las credenciales de demostración incluidas para la evaluación son exclusivas de este entorno; no se reutilizan en servicios reales. No publicar tokens ni URI de MongoDB.
 - [ ] El docente puede leer el repositorio y ejecutar las instrucciones.
 - [ ] El archivo de portada (si se adjunta) identifica la empresa y tiene el enlace correcto.
 
