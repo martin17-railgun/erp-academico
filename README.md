@@ -343,6 +343,7 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 | **Vista previa BPMN TO-BE** | [Ver diagrama](BLOOM_SOFT_ERP_DJANGO/docs/BPMN_TO_BE.webp) |
 | **Modelo de datos y relaciones** | [docs/MODELO_DATOS.md](BLOOM_SOFT_ERP_DJANGO/docs/MODELO_DATOS.md) |
 | **Guía de pruebas y sustentación** | [docs/PRUEBAS_Y_SUSTENTACION.md](BLOOM_SOFT_ERP_DJANGO/docs/PRUEBAS_Y_SUSTENTACION.md) |
+| **Estado de evidencias para la entrega** | [docs/EVIDENCIAS_ENTREGA.md](BLOOM_SOFT_ERP_DJANGO/docs/EVIDENCIAS_ENTREGA.md) |
 | **Roles y permisos** | [docs/GUIA_USUARIOS_Y_PERMISOS.md](BLOOM_SOFT_ERP_DJANGO/docs/GUIA_USUARIOS_Y_PERMISOS.md) |
 | **Registro de aportes del equipo** | [docs/REGISTRO_EQUIPO.md](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md) |
 | **Seguridad y entrega GitHub** | [docs/SEGURIDAD_Y_GITHUB.md](BLOOM_SOFT_ERP_DJANGO/docs/SEGURIDAD_Y_GITHUB.md) |
@@ -363,6 +364,14 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 | **Daniel Pillajo** | Integrante del equipo de desarrollo |
 
 Los **roles definitivos, tareas realizadas y enlaces a commits o Pull Requests** deben completarse con evidencias verificables en [`REGISTRO_EQUIPO.md`](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md). Los roles operativos del ERP no sustituyen este registro académico.
+
+---
+
+## 📸 Capturas que faltan adjuntar
+
+La guía del profesor exige **demostrar** un caso válido, una excepción, el efecto entre módulos y el uso de los registros en MIS y DSS. El código y los manuales están versionados, pero **todavía no hay capturas de esas operaciones** bajo `docs/evidencias/` en este repositorio.
+
+**Antes de la entrega:** generar las capturas reales indicadas en [EVIDENCIAS_ENTREGA.md](BLOOM_SOFT_ERP_DJANGO/docs/EVIDENCIAS_ENTREGA.md), agregarlas al repositorio y enlazarlas en el README. No reemplazar capturas de una ejecución real con ejemplos inventados.
 
 ---
 
