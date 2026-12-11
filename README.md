@@ -359,19 +359,21 @@ El Administrador superusuario tiene permisos sobre todos los módulos.
 
 | Integrante | Participación |
 |---|---|
-| **Martin Villavicencio** | Administración del repositorio e integración |
-| **Matías Aguilera** | Integrante del equipo de desarrollo |
-| **Daniel Pillajo** | Integrante del equipo de desarrollo |
+| **Martin Villavicencio** | Administrador del proyecto, repositorio e integración de evidencias |
+| **Matías Aguilera** | Producción y procesos (TPS) — funciones asignadas; aportes personales por confirmar |
+| **Daniel Pillajo** | Inventarios y analítica gerencial (MIS/DSS) — funciones asignadas; aportes personales por confirmar |
 
-Los **roles definitivos, tareas realizadas y enlaces a commits o Pull Requests** deben completarse con evidencias verificables en [`REGISTRO_EQUIPO.md`](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md). Los roles operativos del ERP no sustituyen este registro académico.
+La distribución por áreas y las evidencias funcionales constan en [`REGISTRO_EQUIPO.md`](BLOOM_SOFT_ERP_DJANGO/docs/REGISTRO_EQUIPO.md). La autoría individual de Matías y Daniel aún debe ser confirmada por ellos; los roles operativos del ERP no equivalen por sí solos a contribuciones verificadas.
 
 ---
 
 ## 📸 Capturas que faltan adjuntar
 
-La guía del profesor exige **demostrar** un caso válido, una excepción, el efecto entre módulos y el uso de los registros en MIS y DSS. El código y los manuales están versionados, pero **todavía no hay capturas de esas operaciones** bajo `docs/evidencias/` en este repositorio.
+Las **12 capturas reales** del TPS, inventario antes/después, excepción por stock insuficiente, MIS, DSS, MongoDB conectado y las **17 pruebas Django con resultado OK** ya están incorporadas al repositorio en la rama `main` mediante [PR #10](https://github.com/martin17-railgun/erp-academico/pull/10).
 
-**Antes de la entrega:** generar las capturas reales indicadas en [EVIDENCIAS_ENTREGA.md](BLOOM_SOFT_ERP_DJANGO/docs/EVIDENCIAS_ENTREGA.md), agregarlas al repositorio y enlazarlas en el README. No reemplazar capturas de una ejecución real con ejemplos inventados.
+**[Ver índice de capturas y evidencias](BLOOM_SOFT_ERP_DJANGO/docs/evidencias/README.md)** · [Guía de entrega](BLOOM_SOFT_ERP_DJANGO/docs/EVIDENCIAS_ENTREGA.md).
+
+Las capturas documentan lo observado en el entorno de evaluación; no equivalen a mediciones de impacto empresarial en producción.
 
 ---
 
